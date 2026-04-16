@@ -1,0 +1,2839 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forex Mastery Intelligence OS - 60 Day Program</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  :root {
+    --green: #00ff88;
+    --dark: #0a0f1e;
+    --card: #0d1526;
+    --border: #1a2744;
+    --accent: #00c4ff;
+    --uiZoom: 1.0; /* JS sets a smarter default (bigger on laptop) */
+  }
+  * { box-sizing: border-box; }
+
+  /* Bigger, clearer UI (Tailwind uses rem, so base font-size helps a lot) */
+  html { font-size: 17px; }
+  @media (min-width: 1280px) { html { font-size: 18px; } }
+  body {
+    background: var(--dark);
+    color: #e2e8f0;
+    font-family: 'Segoe UI', sans-serif;
+    zoom: var(--uiZoom);
+  }
+  /* Fallback (non-Chromium browsers) */
+  @supports not (zoom: 1) {
+    body {
+      transform: scale(var(--uiZoom));
+      transform-origin: top left;
+      width: calc(100% / var(--uiZoom));
+    }
+  }
+
+  .urdu { font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif; direction: rtl; line-height: 2.0; }
+  body { line-height: 1.55; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+  .glow { box-shadow: 0 0 20px rgba(0,255,136,0.15); }
+  .glow-blue { box-shadow: 0 0 20px rgba(0,196,255,0.15); }
+  .gradient-text { background: linear-gradient(135deg, #00ff88, #00c4ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .gradient-bg { background: linear-gradient(135deg, #00ff88 0%, #00c4ff 100%); }
+  .mic-btn { background: radial-gradient(circle, #ff4444, #cc0000); border-radius: 50%; width: 64px; height: 64px; border: none; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 20px rgba(255,68,68,0.5); }
+  .mic-btn.active { background: radial-gradient(circle, #00ff88, #00aa55); box-shadow: 0 0 30px rgba(0,255,136,0.8); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+  .progress-bar { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #00ff88, #00c4ff); border-radius: 4px; transition: width 0.5s ease; }
+  .day-card { cursor: pointer; transition: all 0.2s; border: 1px solid var(--border); }
+  .day-card:hover { border-color: var(--green); transform: translateY(-2px); }
+  .day-card.completed { border-color: #00ff88; background: rgba(0,255,136,0.05); }
+  .day-card.current { border-color: #00c4ff; background: rgba(0,196,255,0.08); box-shadow: 0 0 15px rgba(0,196,255,0.2); }
+  .tab-btn { transition: all 0.2s; border-bottom: 2px solid transparent; }
+  .tab-btn.active { border-bottom-color: var(--green); color: var(--green); }
+  .news-item { border-left: 3px solid var(--green); padding-left: 12px; margin-bottom: 12px; }
+  .news-item.breaking { border-left-color: #ff4444; animation: blink 1s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.7} }
+  .iranian-badge { background: linear-gradient(135deg, #cc0000, #006600); }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .modal { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); }
+  .modal.show { display: flex; align-items: center; justify-content: center; }
+  .quiz-option { cursor: pointer; transition: all 0.2s; border: 1px solid var(--border); }
+  .quiz-option:hover { border-color: var(--green); background: rgba(0,255,136,0.05); }
+  .quiz-option.correct { border-color: #00ff88; background: rgba(0,255,136,0.1); }
+  .quiz-option.wrong { border-color: #ff4444; background: rgba(255,68,68,0.1); }
+  .sidebar { width: 280px; min-width: 280px; }
+  @media (max-width: 768px) { .sidebar { width: 100%; min-width: 100%; } }
+  .floating-ai { position: fixed; bottom: 100px; right: 20px; z-index: 1000; }
+  .floating-mic { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
+  .news-ticker { background: linear-gradient(90deg, #0a0f1e, #0d1526); border-top: 1px solid #ff4444; border-bottom: 1px solid #ff4444; overflow: hidden; white-space: nowrap; }
+  .ticker-content { display: inline-block; animation: ticker 30s linear infinite; }
+  @keyframes ticker { from{transform:translateX(100vw)} to{transform:translateX(-100%)} }
+  .section { display: none; }
+  .section.active { display: block; }
+  .lang-btn { border: 1px solid var(--border); transition: all 0.2s; }
+  .lang-btn.active { border-color: var(--green); background: rgba(0,255,136,0.1); color: var(--green); }
+  input, textarea, select { background: #0a0f1e; border: 1px solid var(--border); color: #e2e8f0; border-radius: 8px; padding: 8px 12px; width: 100%; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--green); }
+  .btn-green { background: linear-gradient(135deg, #00ff88, #00aa55); color: #000; font-weight: 700; border-radius: 8px; padding: 10px 20px; cursor: pointer; border: none; transition: all 0.2s; }
+  .btn-green:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-blue { background: linear-gradient(135deg, #00c4ff, #0088cc); color: #000; font-weight: 700; border-radius: 8px; padding: 10px 20px; cursor: pointer; border: none; transition: all 0.2s; }
+  .tooltip { position: relative; }
+  .tooltip:hover::after { content: attr(data-tip); position: absolute; bottom: 110%; left: 50%; transform: translateX(-50%); background: #1a2744; color: #e2e8f0; padding: 4px 10px; border-radius: 6px; font-size: 12px; white-space: nowrap; z-index: 100; }
+  .signal-card { border-radius: 10px; padding: 16px; }
+  .buy-signal { background: rgba(0,255,136,0.08); border: 1px solid #00ff88; }
+  .sell-signal { background: rgba(255,68,68,0.08); border: 1px solid #ff4444; }
+  .neutral-signal { background: rgba(255,200,0,0.08); border: 1px solid #ffc800; }
+  .ai-chat-bubble { border-radius: 18px; padding: 10px 16px; max-width: 80%; }
+  .ai-bubble { background: #1a2744; border-bottom-left-radius: 4px; }
+  .user-bubble { background: rgba(0,255,136,0.15); border-bottom-right-radius: 4px; }
+
+  /* Zoom Dock (UI scaling control) — auto-hide + responsive + non-blocking */
+  .zoom-dock {
+    position: fixed;
+    right: max(10px, env(safe-area-inset-right));
+    top: 50%;
+    --dockX: 0px;
+    transform: translate3d(var(--dockX), -50%, 0);
+    z-index: 1200;
+    transition: transform 220ms ease, opacity 220ms ease;
+    pointer-events: none; /* so it never blocks the page behind */
+  }
+  .zoom-dock .dock { width: 64px; border-radius: 16px; pointer-events: auto; transition: opacity 220ms ease; max-height: calc(100vh - 180px); overflow: auto; }
+  .zoom-dock.peek { --dockX: 14px; opacity: 0.85; }
+  .zoom-dock.open { --dockX: 0px; opacity: 1; }
+
+  .zoom-dock button { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border); background: #0a0f1e; color: #e2e8f0; font-weight: 800; }
+  .zoom-dock button:hover { border-color: var(--green); background: rgba(0,255,136,0.06); }
+  .zoom-dock .pct { font-size: 11px; color: #94a3b8; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+  .zoom-dock input[type="range"] { width: 40px; height: 180px; writing-mode: bt-lr; -webkit-appearance: slider-vertical; }
+
+  /* Collapsed = handle only (so it doesn't sit on top of your UI) */
+  .zoom-dock .collapsed input,
+  .zoom-dock .collapsed .extras,
+  .zoom-dock .collapsed .pct,
+  .zoom-dock .collapsed button:not(.handle) { display: none; }
+
+  .zoom-dock .handle { width: 44px; height: 32px; border-radius: 12px; border: 1px solid var(--border); background: rgba(0,196,255,0.08); color: #7dd3fc; font-weight: 900; }
+  .zoom-dock .handle:hover { border-color: #00c4ff; }
+
+  /* Mobile: keep it bottom-left above the keyboard area; don't slide off-screen */
+  @media (max-width: 768px) {
+    .zoom-dock {
+      left: max(10px, env(safe-area-inset-left));
+      right: auto;
+      top: auto;
+      bottom: max(110px, env(safe-area-inset-bottom));
+      transform: translate3d(0, 0, 0);
+    }
+    .zoom-dock.peek { opacity: 0.95; }
+    .zoom-dock input[type="range"] { height: 130px; }
+  }
+
+  /* Focus Mode (pro clean view) */
+  body.focus-mode .news-ticker { display: none !important; }
+  body.focus-mode #sidebar { display: none !important; }
+  body.focus-mode main { padding-top: 12px; }
+
+  /* Command Palette */
+  .cmd-modal { display:none; position:fixed; inset:0; z-index:9998; background: rgba(0,0,0,0.78); backdrop-filter: blur(8px); }
+  .cmd-modal.show { display:flex; align-items:flex-start; justify-content:center; padding-top: 90px; }
+  .cmd-panel { width: min(760px, calc(100% - 24px)); }
+  .cmd-item { border:1px solid var(--border); background:#070b16; border-radius: 12px; padding: 10px 12px; cursor:pointer; }
+  .cmd-item:hover { border-color: var(--green); background: rgba(0,255,136,0.06); }
+
+  /* Floating Back-to-Top */
+  .floating-top { position: fixed; bottom: 20px; left: 20px; z-index: 1000; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- Breaking News Ticker -->
+<div class="news-ticker py-1">
+  <span class="ticker-content text-xs text-red-400 font-bold" id="tickerText">
+    🔴 BREAKING: EUR/USD نے اہم مزاحمت توڑ دی | 📊 USD/PKR 278.50 | 🇮🇷 IRR/USD تاریخی کمی | 💹 Gold $2,415 | 🔥 FOMC میٹنگ آج | ⚡ Bank of England Rate Decision | 📈 PKR vs USD Live | 🌐 Auto-Updating Forex Intelligence OS
+  </span>
+</div>
+
+<!-- Top Nav -->
+<nav class="sticky top-0 z-50 card px-4 py-3 flex items-center justify-between" style="background:#0a0f1e;border-bottom:1px solid #1a2744;">
+  <div class="flex items-center gap-3">
+    <button id="menuToggle" class="md:hidden text-green-400 text-2xl">☰</button>
+    <div>
+      <h1 class="text-lg font-black gradient-text">Forex Mastery Intelligence OS</h1>
+      <p class="text-xs text-slate-400 urdu">60 روزہ پروفیشنل ٹریڈنگ پروگرام</p>
+    </div>
+  </div>
+  <div class="flex items-center gap-2">
+    <div id="liveTime" class="text-xs text-green-400 font-mono hidden md:block"></div>
+
+    <!-- Command Bar (type: Day 45 / News / Toolbox / Zoom 2 / Export) -->
+    <div class="hidden lg:flex items-center gap-2">
+      <input id="cmdBar" class="text-xs w-72" placeholder="Command: Day 45 | News | Toolbox | Zoom 2 | Export" onkeydown="if(event.key==='Enter') runCommandBar()" />
+      <button onclick="runCommandBar()" class="text-xs px-3 py-2 border border-slate-700 text-slate-200 rounded-lg hover:bg-slate-800">Go</button>
+    </div>
+
+    <button onclick="openCommandPalette()" class="text-xl tooltip" data-tip="Command (Ctrl+K)">⌘</button>
+    <button onclick="toggleFocusMode()" class="text-xl tooltip" data-tip="Focus Mode">🎯</button>
+    <button onclick="toggleFullscreen()" class="text-xl tooltip" data-tip="Fullscreen">⛶</button>
+
+    <button onclick="showSection('aiChat')" class="text-xl tooltip" data-tip="AI Assistant">🤖</button>
+    <button onclick="showSection('settings')" class="text-xl tooltip" data-tip="Settings">⚙️</button>
+    <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center text-black font-black text-sm">F</div>
+  </div>
+</nav>
+
+<!-- Main Layout -->
+<div class="flex flex-col md:flex-row min-h-screen">
+
+<!-- Sidebar -->
+<aside id="sidebar" class="sidebar card hidden md:flex flex-col" style="background:#0a0f1e;border-right:1px solid #1a2744;min-height:calc(100vh - 80px);">
+  <div class="p-4">
+    <!-- Progress -->
+    <div class="mb-4">
+      <div class="flex justify-between text-xs mb-1">
+        <span class="text-slate-400 urdu">آپ کی پروگریس</span>
+        <span class="text-green-400 font-bold" id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressBar" style="width:0%"></div></div>
+      <div class="text-xs text-slate-500 mt-1" id="progressDays">0 / 60 دن مکمل</div>
+    </div>
+    <!-- Nav Menu -->
+    <nav class="space-y-1 text-sm">
+      <button onclick="showSection('dashboard')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-green-900/20 text-green-400 font-semibold flex items-center gap-2">📊 Dashboard</button>
+      <button onclick="showSection('curriculum')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-green-900/20 text-slate-300 flex items-center gap-2">📚 60-Day Curriculum</button>
+      <button onclick="showSection('news')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-green-900/20 text-slate-300 flex items-center gap-2">📰 Live News & Signals</button>
+      <button onclick="showSection('iranian')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-red-900/20 text-red-400 flex items-center gap-2">🇮🇷 Iranian Currency (IRR)</button>
+      <button onclick="showSection('toolbox')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-blue-900/20 text-slate-300 flex items-center gap-2">🧰 Trading Toolbox</button>
+      <button onclick="showSection('resources')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-green-900/20 text-slate-300 flex items-center gap-2">🎓 Free Courses & Links</button>
+      <button onclick="showSection('translator')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-green-900/20 text-slate-300 flex items-center gap-2">🌐 Translator</button>
+      <button onclick="showSection('aiChat')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-blue-900/20 text-slate-300 flex items-center gap-2">🤖 AI Trading Assistant</button>
+      <button onclick="showSection('khanewal')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-green-900/20 text-slate-300 flex items-center gap-2">📍 Khanewal & Multan Info</button>
+    </nav>
+    <!-- Quick Stats -->
+    <div class="mt-4 p-3 card rounded-lg">
+      <div class="text-xs text-slate-400 mb-2 urdu">آج کی مارکیٹ</div>
+      <div id="quickStats" class="space-y-1 text-xs"></div>
+    </div>
+  </div>
+</aside>
+
+<!-- Content Area -->
+<main class="flex-1 p-4 overflow-auto md:pr-24">
+
+  <!-- DASHBOARD SECTION -->
+  <div id="sec-dashboard" class="section active">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div class="card p-4 glow">
+        <div class="text-xs text-slate-400 urdu">آج کا دن</div>
+        <div class="text-3xl font-black gradient-text" id="currentDayDisplay">1</div>
+        <div class="text-xs text-slate-500">Day of 60-Day Journey</div>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-slate-400">Live EUR/USD</div>
+        <div class="text-2xl font-black text-green-400" id="eurusdRate">1.0847</div>
+        <div class="text-xs text-green-500">▲ +0.0023 (+0.21%)</div>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-slate-400">USD/PKR</div>
+        <div class="text-2xl font-black text-yellow-400" id="usdpkrRate">278.45</div>
+        <div class="text-xs text-red-400">▼ -0.55 (-0.20%)</div>
+      </div>
+    </div>
+    <!-- Today's Lesson Quick Access -->
+    <div class="card p-5 mb-4 glow">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-bold text-green-400">📖 آج کا سبق | Today's Lesson</h2>
+        <span class="text-xs bg-green-900/40 text-green-400 px-3 py-1 rounded-full">Day <span id="todayDayNum">1</span></span>
+      </div>
+      <div id="todayLessonTitle" class="text-xl font-black text-white mb-1">Introduction to Forex & Price Action</div>
+      <div id="todayLessonUrdu" class="text-sm text-slate-400 urdu mb-3">فاریکس مارکیٹ کا تعارف اور پرائس ایکشن کی بنیادی باتیں</div>
+      <div class="flex gap-2 flex-wrap">
+        <button onclick="openDayModal(currentDay)" class="btn-green text-sm">📚 Start Lesson</button>
+        <button onclick="showSection('news')" class="btn-blue text-sm">📰 Live News</button>
+        <button onclick="showSection('aiChat')" class="text-sm px-4 py-2 border border-green-500 text-green-400 rounded-lg hover:bg-green-900/20">🤖 Ask AI</button>
+      </div>
+    </div>
+
+    <!-- Mentor Broadcast Studio (WhatsApp/Telegram) -->
+    <div id="mentorStudio" class="card p-5 mb-4 glow-blue">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-lg font-black text-blue-400">📣 Mentor Broadcast Studio | اسٹوڈنٹس گائیڈنس</h2>
+          <p class="text-xs text-slate-400 urdu">Mic سے بولیں یا ٹائپ کریں → اردو میں تبدیل کریں → 1-Click WhatsApp/Telegram پر بھیجیں۔ (Browser خودکار send نہیں کر سکتا، ہم message تیار کر کے app کھول دیتے ہیں)</p>
+        </div>
+        <div class="flex gap-2 flex-wrap justify-end">
+          <a href="https://web.whatsapp.com/" class="text-xs px-3 py-2 border border-green-500 text-green-400 rounded-lg hover:bg-green-900/20">WhatsApp Web</a>
+          <a href="https://web.telegram.org/" class="text-xs px-3 py-2 border border-blue-500 text-blue-400 rounded-lg hover:bg-blue-900/20">Telegram</a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Students -->
+        <div class="card p-4" style="background:#0a0f1e;">
+          <div class="flex items-center justify-between mb-2">
+            <div class="text-sm font-black text-white">👥 Students List</div>
+            <div class="text-xs text-slate-400" id="mentorSelectedCount">0 selected</div>
+          </div>
+          <div id="mentorStudentList" class="space-y-2 max-h-72 overflow-auto pr-1"></div>
+
+          <div class="mt-3 pt-3 border-t border-slate-800">
+            <div class="text-xs text-slate-400 urdu mb-2">نیا اسٹوڈنٹ شامل کریں</div>
+            <div class="grid grid-cols-1 gap-2">
+              <input id="mentorStudentName" placeholder="Student Name (e.g., Ali)" />
+              <input id="mentorStudentPhone" placeholder="WhatsApp Number (e.g., +92xxxxxxxxxx)" />
+              <button onclick="mentorAddStudent()" class="btn-green text-sm">+ Add Student</button>
+            </div>
+            <div class="mt-2 text-[11px] text-slate-500 urdu">فارمیٹ: +92… یا 03… (ہم خود 92 لگا دیں گے)</div>
+          </div>
+        </div>
+
+        <!-- Broadcast Composer -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="card p-4" style="background:#0a0f1e;">
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <div class="text-sm font-black text-white">🧾 Lecture / Message Composer</div>
+              <div class="flex items-center gap-2">
+                <select id="mentorSpeechLang" class="text-xs" style="max-width:180px">
+                  <option value="ur-PK">🎤 Urdu (ur-PK)</option>
+                  <option value="en-US">🎤 English (en-US)</option>
+                  <option value="hi-IN">🎤 Hindi (hi-IN)</option>
+                </select>
+                <button id="mentorMicBtn" onclick="mentorToggleDictation()" class="text-xs px-3 py-2 border border-red-500 text-red-400 rounded-lg hover:bg-red-900/20">🎙️ Mic</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+              <label class="flex items-center gap-2 text-xs text-slate-300">
+                <input id="mentorIncludeDay" type="checkbox" class="w-4 h-4" checked />
+                Include Day Tag (Day <span class="text-green-400 font-bold" id="mentorDayTag">1</span>)
+              </label>
+              <label class="flex items-center gap-2 text-xs text-slate-300">
+                <input id="mentorAutoTranslate" type="checkbox" class="w-4 h-4" checked />
+                Auto Urdu
+              </label>
+              <select id="mentorTranslateMode" class="text-xs">
+                <option value="hybrid">Hybrid (Online → fallback)</option>
+                <option value="offline">Offline (Terms Only)</option>
+              </select>
+            </div>
+
+            <input id="mentorTitle" placeholder="Title (e.g., Day 12 Homework / آج کا ہوم ورک)" class="mb-2" />
+            <textarea id="mentorMsg" rows="5" placeholder="Lecture / Instructions یہاں لکھیں یا Mic سے بولیں..." ></textarea>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
+              <input id="mentorLink" placeholder="Optional Link (PDF/Drive/TradingView/etc.)" />
+              <input id="mentorSignature" placeholder="Signature (e.g., Coach / Mentor)" />
+            </div>
+
+            <div class="flex gap-2 flex-wrap mt-3">
+              <button onclick="mentorTranslateAndPreview()" class="btn-blue text-sm">🔁 Urdu Preview</button>
+              <button onclick="mentorCopyPreview()" class="text-sm px-4 py-2 border border-blue-500 text-blue-400 rounded-lg hover:bg-blue-900/20">📋 Copy Urdu</button>
+              <button onclick="mentorGenerateSendLinks()" class="btn-green text-sm">📤 Create Send Links</button>
+              <button onclick="mentorShare()" class="text-sm px-4 py-2 border border-green-500 text-green-400 rounded-lg hover:bg-green-900/20">📲 Share</button>
+            </div>
+
+            <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <div class="text-xs text-slate-400 mb-1">Urdu Preview | اردو</div>
+                <div id="mentorUrduPreview" class="urdu text-sm p-3 rounded-lg min-h-28" style="background:#070b16;border:1px solid #1a2744;">اردو پریویو یہاں…</div>
+                <div class="flex gap-2 mt-2 flex-wrap">
+                  <button onclick="mentorSpeakPreview()" class="text-xs px-3 py-2 border border-yellow-500 text-yellow-400 rounded-lg hover:bg-yellow-900/20">🔊 Voice Reply</button>
+                  <button onclick="mentorClearDraft()" class="text-xs px-3 py-2 border border-slate-600 text-slate-300 rounded-lg hover:bg-slate-800">🧹 Clear</button>
+                </div>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400 mb-1">Send Links (Click to Open) | لنکس</div>
+                <div id="mentorSendLinks" class="space-y-2 text-xs max-h-44 overflow-auto pr-1" style="background:#070b16;border:1px solid #1a2744;border-radius:12px;padding:12px;">
+                  <div class="text-slate-500 urdu">پہلے Students select کریں پھر “Create Send Links” دبائیں۔</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q&A Reply Box -->
+          <div class="card p-4" style="background:#0a0f1e;">
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <div class="text-sm font-black text-white">💬 Student Q&A Reply (Manual Paste)</div>
+              <div class="flex items-center gap-2">
+                <select id="mentorReplyStudent" class="text-xs" style="max-width:220px"></select>
+                <button onclick="mentorPasteFromClipboard()" class="text-xs px-3 py-2 border border-slate-600 text-slate-300 rounded-lg hover:bg-slate-800">📋 Paste Q</button>
+              </div>
+            </div>
+            <textarea id="mentorQuestion" rows="3" placeholder="Student ka question yahan paste karein (WhatsApp se)…"></textarea>
+            <div class="flex gap-2 flex-wrap mt-2">
+              <button onclick="mentorGenerateAnswer()" class="btn-blue text-sm">🤖 Generate Answer</button>
+              <button onclick="mentorSpeakAnswer()" class="text-sm px-4 py-2 border border-yellow-500 text-yellow-400 rounded-lg hover:bg-yellow-900/20">🔊 Speak</button>
+              <button onclick="mentorSendAnswerToStudent()" class="btn-green text-sm">📤 Send Answer</button>
+            </div>
+            <div id="mentorAnswer" class="urdu text-sm p-3 rounded-lg mt-3" style="background:#070b16;border:1px solid #1a2744;">جواب یہاں…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signal Dashboard -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+      <div class="card p-4">
+        <h3 class="text-sm font-bold text-green-400 mb-3">🎯 Today's Signals | آج کے سگنل</h3>
+        <div id="signalCards" class="space-y-2"></div>
+      </div>
+      <div class="card p-4">
+        <h3 class="text-sm font-bold text-blue-400 mb-3">📅 Economic Calendar | اکنامک کیلنڈر</h3>
+        <div id="econCalendar" class="space-y-2"></div>
+      </div>
+    </div>
+    <!-- Progress Chart -->
+    <div class="card p-4">
+      <h3 class="text-sm font-bold text-slate-300 mb-3">📈 60-Day Learning Progress</h3>
+      <canvas id="progressChart" height="80"></canvas>
+    </div>
+  </div>
+
+  <!-- CURRICULUM SECTION -->
+  <div id="sec-curriculum" class="section">
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h2 class="text-xl font-black gradient-text">60-Day Forex Mastery Program</h2>
+        <p class="text-sm text-slate-400 urdu">60 روزہ فاریکس ماسٹری پروگرام</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="filterDays('all')" class="lang-btn active px-3 py-1 rounded text-xs" id="filterAll">All Days</button>
+        <button onclick="filterDays('basic')" class="lang-btn px-3 py-1 rounded text-xs" id="filterBasic">Day 1-30</button>
+        <button onclick="filterDays('advanced')" class="lang-btn px-3 py-1 rounded text-xs" id="filterAdv">Day 31-60</button>
+      </div>
+    </div>
+    <!-- Phase Label -->
+    <div class="grid grid-cols-2 gap-3 mb-4">
+      <div class="card p-3 border-l-4 border-green-500">
+        <div class="text-xs text-green-400 font-bold">PHASE 1: Days 1-30</div>
+        <div class="text-sm text-white">Basic Price Action, MT5, Risk Management</div>
+        <div class="text-xs text-slate-400 urdu">بنیادی پرائس ایکشن، MT5 نیویگیشن، رسک مینجمنٹ</div>
+      </div>
+      <div class="card p-3 border-l-4 border-blue-500">
+        <div class="text-xs text-blue-400 font-bold">PHASE 2: Days 31-60</div>
+        <div class="text-sm text-white">Advanced SMC, Order Blocks, Liquidity, Bank-Level</div>
+        <div class="text-xs text-slate-400 urdu">ایڈوانس SMC، آرڈر بلاکس، لیکویڈیٹی، بینک لیول</div>
+      </div>
+    </div>
+    <div id="dayGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2"></div>
+  </div>
+
+  <!-- NEWS SECTION -->
+  <div id="sec-news" class="section">
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h2 class="text-xl font-black gradient-text">📰 Live Forex News</h2>
+        <p class="text-sm text-slate-400 urdu">لائیو فاریکس نیوز - خودکار اپڈیٹ</p>
+      </div>
+      <div class="flex gap-2 items-center">
+        <div class="flex items-center gap-1 text-xs text-green-400">
+          <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+          Auto-Updating
+        </div>
+        <button onclick="fetchNews()" class="btn-green text-xs px-3 py-1">🔄 Refresh</button>
+      </div>
+    </div>
+    <!-- Filters -->
+    <div class="flex gap-2 mb-4 flex-wrap">
+      <button onclick="filterNews('all')" class="lang-btn active text-xs px-3 py-1 rounded" id="newsAll">All News</button>
+      <button onclick="filterNews('forex')" class="lang-btn text-xs px-3 py-1 rounded" id="newsForex">Forex</button>
+      <button onclick="filterNews('pkr')" class="lang-btn text-xs px-3 py-1 rounded" id="newsPkr">PKR</button>
+      <button onclick="filterNews('gold')" class="lang-btn text-xs px-3 py-1 rounded" id="newsGold">Gold/Oil</button>
+      <button onclick="filterNews('breaking')" class="lang-btn text-xs px-3 py-1 rounded" id="newsBreaking">🔴 Breaking</button>
+    </div>
+    <!-- Auto-update toggle -->
+    <div class="card p-3 mb-4 flex items-center justify-between">
+      <div>
+        <div class="text-sm font-bold text-white">Auto-Update News</div>
+        <div class="text-xs text-slate-400 urdu">خودکار نیوز اپڈیٹ (ہر 60 سیکنڈ)</div>
+      </div>
+      <label class="relative inline-flex items-center cursor-pointer">
+        <input type="checkbox" id="autoUpdateToggle" class="sr-only peer" checked onchange="toggleAutoUpdate()">
+        <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500"></div>
+      </label>
+    </div>
+    <div id="lastNewsUpdate" class="text-xs text-slate-500 mb-3">آخری اپڈیٹ: ابھی لوڈ ہو رہا ہے...</div>
+    <!-- News Feed -->
+    <div id="newsFeed" class="space-y-3"></div>
+    <!-- News Sources -->
+    <div class="card p-4 mt-4">
+      <h3 class="text-sm font-bold text-slate-300 mb-3">📡 Live News Sources</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+        <a href="https://www.forexfactory.com" target="_blank" class="card p-2 text-center hover:border-green-500 transition">🏭 Forex Factory</a>
+        <a href="https://www.investing.com/news/forex-news" target="_blank" class="card p-2 text-center hover:border-green-500 transition">💹 Investing.com</a>
+        <a href="https://www.dailyfx.com/news" target="_blank" class="card p-2 text-center hover:border-green-500 transition">📊 DailyFX</a>
+        <a href="https://www.reuters.com/markets/currencies" target="_blank" class="card p-2 text-center hover:border-green-500 transition">📰 Reuters</a>
+        <a href="https://www.bloomberg.com/markets/currencies" target="_blank" class="card p-2 text-center hover:border-green-500 transition">🌐 Bloomberg</a>
+        <a href="https://www.fxstreet.com/news" target="_blank" class="card p-2 text-center hover:border-green-500 transition">📈 FXStreet</a>
+        <a href="https://geo.tv/category/business" target="_blank" class="card p-2 text-center hover:border-green-500 transition">🇵🇰 Geo Business</a>
+        <a href="https://www.dawn.com/business" target="_blank" class="card p-2 text-center hover:border-green-500 transition">📋 Dawn Business</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- IRANIAN CURRENCY SECTION -->
+  <div id="sec-iranian" class="section">
+    <div class="mb-4">
+      <h2 class="text-xl font-black text-red-400">🇮🇷 Iranian Rial (IRR) Intelligence</h2>
+      <p class="text-sm text-slate-400 urdu">ایرانی ریال کی مکمل معلومات اور تجارتی سگنل</p>
+    </div>
+    <!-- IRR Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+      <div class="card p-3 border-l-4 border-red-500">
+        <div class="text-xs text-slate-400">IRR/USD (Official)</div>
+        <div class="text-xl font-black text-red-400" id="irrOfficial">42,000</div>
+        <div class="text-xs text-slate-500">Official Rate</div>
+      </div>
+      <div class="card p-3 border-l-4 border-orange-500">
+        <div class="text-xs text-slate-400">IRR/USD (Black Market)</div>
+        <div class="text-xl font-black text-orange-400" id="irrBlack">520,000</div>
+        <div class="text-xs text-slate-500">Street Rate</div>
+      </div>
+      <div class="card p-3 border-l-4 border-yellow-500">
+        <div class="text-xs text-slate-400">IRR/PKR</div>
+        <div class="text-xl font-black text-yellow-400" id="irrPkr">0.00053</div>
+        <div class="text-xs text-slate-500">Pakistan Rate</div>
+      </div>
+      <div class="card p-3 border-l-4 border-green-500">
+        <div class="text-xs text-slate-400">Trading Signal</div>
+        <div class="text-lg font-black text-yellow-400">⚠️ CAUTION</div>
+        <div class="text-xs text-slate-500 urdu">سنبھل کر</div>
+      </div>
+    </div>
+    <!-- Buy/Sell Recommendation -->
+    <div class="card p-5 mb-4" style="background:rgba(255,68,68,0.05);border:1px solid #cc0000;">
+      <h3 class="text-lg font-bold text-red-400 mb-3">🎯 IRR Trading Recommendation | IRR خریدیں یا بیچیں؟</h3>
+      <div id="irrRecommendation" class="space-y-3"></div>
+    </div>
+    <!-- IRR News -->
+    <div class="card p-4 mb-4">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-bold text-red-400">📰 Iranian Currency News | ایرانی کرنسی نیوز</h3>
+        <button onclick="refreshIrrNews()" class="text-xs btn-green px-2 py-1">🔄 Update</button>
+      </div>
+      <div id="irrNewsFeed" class="space-y-3"></div>
+    </div>
+    <!-- AI Ask about IRR -->
+    <div class="card p-4">
+      <h3 class="text-sm font-bold text-white mb-3">🤖 IRR کے بارے میں سوال پوچھیں (Mic یا Type)</h3>
+      <div class="flex gap-2 mb-3">
+        <input type="text" id="irrQuestion" placeholder="IRR کے بارے میں کچھ بھی پوچھیں... e.g. IRR buy karni chahiye ya nahi?" class="flex-1 text-sm" />
+        <button onclick="askIrrAI()" class="btn-green text-sm px-3">Send</button>
+        <button onclick="startMicForIrr()" class="btn-blue text-sm px-3">🎤</button>
+      </div>
+      <div id="irrAiResponse" class="text-sm text-slate-300 urdu p-3 card rounded hidden"></div>
+    </div>
+  </div>
+
+  <!-- TOOLBOX SECTION -->
+  <div id="sec-toolbox" class="section">
+    <h2 class="text-xl font-black gradient-text mb-1">🧰 Trading Toolbox</h2>
+    <p class="text-sm text-slate-400 urdu mb-4">تمام ٹریڈنگ ٹولز ایک جگہ</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <!-- MT5 -->
+      <div class="card p-4 glow">
+        <div class="text-4xl mb-2">📊</div>
+        <h3 class="font-bold text-white">MetaTrader 5 (MT5)</h3>
+        <p class="text-xs text-slate-400 urdu mb-3">پروفیشنل ٹریڈنگ پلیٹ فارم - سب سے بہترین</p>
+        <div class="space-y-2">
+          <a href="https://www.metatrader5.com/en/download" target="_blank" class="btn-green text-xs w-full block text-center py-2">⬇️ Download MT5</a>
+          <a href="https://www.metatrader5.com/en/mobile-trading" target="_blank" class="btn-blue text-xs w-full block text-center py-2">📱 Mobile Version</a>
+        </div>
+        <div class="mt-3 text-xs text-slate-500">• Windows, Mac, Mobile<br>• 80+ Technical Indicators<br>• Expert Advisors (EA)<br>• 21 Timeframes</div>
+      </div>
+      <!-- TradingView -->
+      <div class="card p-4 glow-blue">
+        <div class="text-4xl mb-2">📈</div>
+        <h3 class="font-bold text-white">TradingView</h3>
+        <p class="text-xs text-slate-400 urdu mb-3">بہترین چارٹنگ پلیٹ فارم - مفت</p>
+        <div class="space-y-2">
+          <a href="https://www.tradingview.com" target="_blank" class="btn-green text-xs w-full block text-center py-2">🌐 Open TradingView</a>
+          <a href="https://www.tradingview.com/gopro/" target="_blank" class="btn-blue text-xs w-full block text-center py-2">⭐ Pro Version</a>
+        </div>
+        <div class="mt-3 text-xs text-slate-500">• Real-time Charts<br>• 100+ Indicators<br>• Social Trading<br>• Multi-device Sync</div>
+      </div>
+      <!-- Forex Factory -->
+      <div class="card p-4">
+        <div class="text-4xl mb-2">🏭</div>
+        <h3 class="font-bold text-white">Forex Factory</h3>
+        <p class="text-xs text-slate-400 urdu mb-3">اکنامک کیلنڈر اور نیوز</p>
+        <div class="space-y-2">
+          <a href="https://www.forexfactory.com" target="_blank" class="btn-green text-xs w-full block text-center py-2">🌐 Forex Factory</a>
+          <a href="https://www.forexfactory.com/calendar" target="_blank" class="btn-blue text-xs w-full block text-center py-2">📅 Economic Calendar</a>
+        </div>
+        <div class="mt-3 text-xs text-slate-500">• High-Impact Events<br>• News Feed<br>• Market Sessions<br>• Trading Systems</div>
+      </div>
+    </div>
+    <!-- Additional Tools -->
+    <h3 class="text-lg font-bold text-slate-300 mb-3">🔧 More Trading Tools | مزید ٹولز</h3>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <a href="https://www.myfxbook.com" target="_blank" class="card p-3 text-center hover:border-green-500 transition">
+        <div class="text-2xl">📉</div><div class="text-xs text-white font-semibold">Myfxbook</div><div class="text-xs text-slate-500">Account Analytics</div>
+      </a>
+      <a href="https://www.babypips.com" target="_blank" class="card p-3 text-center hover:border-green-500 transition">
+        <div class="text-2xl">🍼</div><div class="text-xs text-white font-semibold">BabyPips</div><div class="text-xs text-slate-500">Forex School</div>
+      </a>
+      <a href="https://www.investing.com/tools/pip-calculator" target="_blank" class="card p-3 text-center hover:border-green-500 transition">
+        <div class="text-2xl">🧮</div><div class="text-xs text-white font-semibold">Pip Calculator</div><div class="text-xs text-slate-500">Risk Calculator</div>
+      </a>
+      <a href="https://www.xe.com" target="_blank" class="card p-3 text-center hover:border-green-500 transition">
+        <div class="text-2xl">💱</div><div class="text-xs text-white font-semibold">XE.com</div><div class="text-xs text-slate-500">Currency Converter</div>
+      </a>
+      <a href="https://www.fxblue.com" target="_blank" class="card p-3 text-center hover:border-green-500 transition">
+        <div class="text-2xl">🔵</div><div class="text-xs text-white font-semibold">FX Blue</div><div class="text-xs text-slate-500">Trade Analysis</div>
+      </a>
+      <a href="https://www.forexpeacearmy.com" target="_blank" class="card p-3 text-center hover:border-green-500 transition">
+        <div class="text-2xl">🛡️</div><div class="text-xs text-white font-semibold">Forex Peace Army</div><div class="text-xs text-slate-500">Broker Reviews</div>
+      </a>
+      <a href="https://economic-calendar.tradingview.com" target="_blank" class="card p-3 text-center hover:border-green-500 transition">
+        <div class="text-2xl">📅</div><div class="text-xs text-white font-semibold">TV Calendar</div><div class="text-xs text-slate-500">Economic Events</div>
+      </a>
+      <a href="https://www.dukascopy.com/swiss/english/marketwatch/historical/" target="_blank" class="card p-3 text-center hover:border-green-500 transition">
+        <div class="text-2xl">📊</div><div class="text-xs text-white font-semibold">Dukascopy</div><div class="text-xs text-slate-500">Historical Data</div>
+      </a>
+    </div>
+    <!-- TradingView Chart Embed -->
+    <div class="card p-4 mt-4">
+      <h3 class="text-sm font-bold text-slate-300 mb-2">📊 Live TradingView Chart (EUR/USD)</h3>
+      <div style="height:400px;background:#0a0f1e;border:1px solid #1a2744;border-radius:8px;display:flex;align-items:center;justify-content:center;">
+        <div class="text-center">
+          <div class="text-4xl mb-3">📈</div>
+          <p class="text-slate-400 text-sm urdu">TradingView چارٹ یہاں لوڈ ہوگا</p>
+          <a href="https://www.tradingview.com/chart/?symbol=EURUSD" target="_blank" class="btn-green text-sm mt-3 inline-block">Open Full Chart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FREE COURSES SECTION -->
+  <div id="sec-resources" class="section">
+    <h2 class="text-xl font-black gradient-text mb-1">🎓 Free Courses & Resources</h2>
+    <p class="text-sm text-slate-400 urdu mb-4">مفت آن لائن کورسز اور بہترین وسائل - اردو اور انگریزی</p>
+    <!-- Language Toggle -->
+    <div class="flex gap-2 mb-4">
+      <button onclick="setResourceLang('all')" class="lang-btn active text-xs px-3 py-1 rounded">All</button>
+      <button onclick="setResourceLang('urdu')" class="lang-btn text-xs px-3 py-1 rounded">اردو Urdu</button>
+      <button onclick="setResourceLang('english')" class="lang-btn text-xs px-3 py-1 rounded">English</button>
+      <button onclick="setResourceLang('pdf')" class="lang-btn text-xs px-3 py-1 rounded">📄 PDF Notes</button>
+    </div>
+    <div id="resourcesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+  </div>
+
+  <!-- TRANSLATOR SECTION -->
+  <div id="sec-translator" class="section">
+    <h2 class="text-xl font-black gradient-text mb-1">🌐 Multi-Language Translator</h2>
+    <p class="text-sm text-slate-400 urdu mb-4">انگریزی سے اردو، پنجابی، سندھی ترجمہ</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="card p-4">
+        <div class="flex justify-between items-center mb-2">
+          <label class="text-sm font-bold text-white">English Text</label>
+          <button onclick="pasteForexTerm()" class="text-xs btn-green px-2 py-1">📋 Forex Terms</button>
+        </div>
+        <textarea id="translateInput" rows="8" placeholder="Enter English forex text here..."></textarea>
+        <div class="flex gap-2 mt-3 flex-wrap">
+          <button onclick="translateText('urdu')" class="btn-green text-sm flex-1">🇵🇰 Urdu ترجمہ</button>
+          <button onclick="translateText('punjabi')" class="btn-blue text-sm flex-1">پنجابی</button>
+          <button onclick="translateText('sindhi')" class="text-sm flex-1 px-3 py-2 border border-yellow-500 text-yellow-400 rounded-lg">سندھی</button>
+        </div>
+      </div>
+      <div class="card p-4">
+        <div class="flex justify-between items-center mb-2">
+          <label class="text-sm font-bold text-white" id="transLangLabel">Urdu Translation | اردو ترجمہ</label>
+          <button onclick="copyTranslation()" class="text-xs btn-blue px-2 py-1">📋 Copy</button>
+        </div>
+        <div id="translationOutput" class="urdu text-sm p-3 rounded-lg min-h-40" style="background:#0a0f1e;border:1px solid #1a2744;direction:rtl;">
+          ترجمہ یہاں ظاہر ہوگا...
+        </div>
+        <div class="mt-3">
+          <div class="text-xs text-slate-400 mb-2">Forex Technical Glossary | فنی اصطلاحات</div>
+          <div id="glossary" class="grid grid-cols-2 gap-1 text-xs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI CHAT SECTION -->
+  <div id="sec-aiChat" class="section">
+    <h2 class="text-xl font-black gradient-text mb-1">🤖 AI Trading Assistant</h2>
+    <p class="text-sm text-slate-400 urdu mb-4">آپ کا ذاتی ٹریڈنگ کوچ - کچھ بھی پوچھیں</p>
+    <div class="card p-4" style="height:500px;display:flex;flex-direction:column;">
+      <div id="chatMessages" class="flex-1 overflow-y-auto space-y-3 mb-4 scrollbar-hide">
+        <div class="flex gap-2">
+          <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center text-black text-sm flex-shrink-0">AI</div>
+          <div class="ai-chat-bubble ai-bubble text-sm">
+            السلام علیکم! میں آپ کا Forex AI Assistant ہوں۔ آپ مجھ سے ٹریڈنگ، فاریکس مارکیٹ، SMC، آرڈر بلاکس، یا کسی بھی چیز کے بارے میں پوچھ سکتے ہیں۔<br><br>
+            <span class="text-green-400 text-xs">Quick Questions:</span><br>
+            <button onclick="quickAsk('What is SMC?')" class="text-xs text-blue-400 underline block">• SMC کیا ہے؟</button>
+            <button onclick="quickAsk('How to manage risk in forex?')" class="text-xs text-blue-400 underline block">• رسک مینجمنٹ کیسے کریں؟</button>
+            <button onclick="quickAsk('What are Order Blocks?')" class="text-xs text-blue-400 underline block">• Order Blocks کیا ہیں؟</button>
+            <button onclick="quickAsk('Should I buy or sell EUR/USD today?')" class="text-xs text-blue-400 underline block">• آج EUR/USD خریدوں یا بیچوں؟</button>
+          </div>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="startVoiceChat()" class="btn-blue text-sm px-3">🎤</button>
+        <input type="text" id="chatInput" placeholder="ٹائپ کریں یا مائیک استعمال کریں..." class="flex-1 text-sm" onkeydown="if(event.key==='Enter')sendChat()" />
+        <button onclick="sendChat()" class="btn-green text-sm px-4">Send</button>
+      </div>
+    </div>
+    <!-- Quick AI Topics -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mt-4">
+      <button onclick="quickAsk('Explain Price Action basics in Urdu')" class="card p-2 text-xs text-center hover:border-green-500 transition">📊 Price Action</button>
+      <button onclick="quickAsk('What is Liquidity in SMC?')" class="card p-2 text-xs text-center hover:border-blue-500 transition">💧 Liquidity</button>
+      <button onclick="quickAsk('How to identify Order Blocks?')" class="card p-2 text-xs text-center hover:border-green-500 transition">🧱 Order Blocks</button>
+      <button onclick="quickAsk('Best time to trade Forex for Pakistan?')" class="card p-2 text-xs text-center hover:border-yellow-500 transition">⏰ Best Time</button>
+    </div>
+  </div>
+
+  <!-- KHANEWAL & MULTAN SECTION -->
+  <div id="sec-khanewal" class="section">
+    <h2 class="text-xl font-black gradient-text mb-1">📍 Local Forex Info - Khanewal & Multan</h2>
+    <p class="text-sm text-slate-400 urdu mb-4">ضلع خانیوال اور ملتان سے فاریکس معلومات</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="card p-4">
+        <h3 class="font-bold text-green-400 mb-3">📍 ضلع خانیوال | Khanewal</h3>
+        <div class="space-y-3 text-sm">
+          <div class="p-3 rounded-lg" style="background:rgba(0,255,136,0.05);border:1px solid #1a2744;">
+            <div class="font-semibold text-white">💱 Currency Exchange Locations</div>
+            <div class="text-slate-400 urdu mt-1">خانیوال میں زرمبادلہ کے مراکز</div>
+            <ul class="text-slate-300 mt-2 space-y-1 urdu text-xs">
+              <li>• خانیوال بازار - اردو بازار کے قریب زرمبادلہ</li>
+              <li>• ٹاؤن ہال کے سامنے - منی ایکسچینج</li>
+              <li>• خانیوال ریلوے اسٹیشن کے قریب</li>
+              <li>• میلسی روڈ - مرکزی بازار</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-lg" style="background:rgba(0,196,255,0.05);border:1px solid #1a2744;">
+            <div class="font-semibold text-white">🏦 Banks in Khanewal</div>
+            <ul class="text-slate-300 mt-2 space-y-1 text-xs urdu">
+              <li>• HBL - حبیب بینک خانیوال برانچ</li>
+              <li>• UBL - یونائیٹڈ بینک لمیٹڈ</li>
+              <li>• NBP - نیشنل بینک آف پاکستان</li>
+              <li>• MCB - مسلم کمرشل بینک</li>
+              <li>• Bank Al-Habib خانیوال</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-lg" style="background:rgba(255,200,0,0.05);border:1px solid #1a2744;">
+            <div class="font-semibold text-white">📶 Internet for Trading</div>
+            <ul class="text-slate-300 mt-2 space-y-1 text-xs urdu">
+              <li>• Jazz 4G - خانیوال میں دستیاب</li>
+              <li>• Zong 4G - بہتر کوریج</li>
+              <li>• Telenor 4G - شہری علاقے</li>
+              <li>• PTCL Broadband - گھر کے لیے</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card p-4">
+        <h3 class="font-bold text-blue-400 mb-3">📍 ملتان | Multan</h3>
+        <div class="space-y-3 text-sm">
+          <div class="p-3 rounded-lg" style="background:rgba(0,196,255,0.05);border:1px solid #1a2744;">
+            <div class="font-semibold text-white">💱 Major Exchange Centers - Multan</div>
+            <ul class="text-slate-300 mt-2 space-y-1 urdu text-xs">
+              <li>• حسین آگاہی بازار - سب سے بڑا زرمبادلہ مرکز</li>
+              <li>• ملتان صدر - ایکسچینج کمپنیاں</li>
+              <li>• بوسن روڈ - کرنسی مارکیٹ</li>
+              <li>• چوک کمالیہ - منی ایکسچینجرز</li>
+              <li>• قادر پور راں - زرمبادلہ مرکز</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-lg" style="background:rgba(0,255,136,0.05);border:1px solid #1a2744;">
+            <div class="font-semibold text-white">🏦 Major Banks - Multan</div>
+            <ul class="text-slate-300 mt-2 space-y-1 text-xs urdu">
+              <li>• State Bank of Pakistan - ملتان دفتر</li>
+              <li>• HBL Main Branch ملتان</li>
+              <li>• Meezan Bank - اسلامک بینکنگ</li>
+              <li>• Al-Baraka Bank</li>
+              <li>• Standard Chartered ملتان</li>
+            </ul>
+          </div>
+          <div class="p-3 rounded-lg" style="background:rgba(255,68,68,0.05);border:1px solid #1a2744;">
+            <div class="font-semibold text-white">⚠️ Important Notice | اہم نوٹس</div>
+            <p class="text-slate-300 mt-2 text-xs urdu">پاکستان میں فاریکس ٹریڈنگ کے لیے SECP سے لائسنس یافتہ بروکر استعمال کریں۔ غیر قانونی ایکسچینج سے بچیں۔ ہمیشہ قانونی چینل استعمال کریں۔</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Forex Brokers for Pakistan -->
+    <div class="card p-4 mt-4">
+      <h3 class="text-sm font-bold text-green-400 mb-3">🏢 Recommended Brokers for Pakistan | پاکستانی ٹریڈرز کے لیے بروکرز</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+        <div class="card p-2 text-center"><div class="font-bold text-white">Exness</div><div class="text-slate-400">PKR Deposit OK</div><div class="text-green-400">⭐⭐⭐⭐⭐</div></div>
+        <div class="card p-2 text-center"><div class="font-bold text-white">XM Global</div><div class="text-slate-400">Islamic Account</div><div class="text-green-400">⭐⭐⭐⭐⭐</div></div>
+        <div class="card p-2 text-center"><div class="font-bold text-white">FBS</div><div class="text-slate-400">Low Min. Deposit</div><div class="text-green-400">⭐⭐⭐⭐</div></div>
+        <div class="card p-2 text-center"><div class="font-bold text-white">FXTM</div><div class="text-slate-400">Good Support</div><div class="text-green-400">⭐⭐⭐⭐</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS SECTION -->
+  <div id="sec-settings" class="section">
+    <h2 class="text-xl font-black gradient-text mb-4">⚙️ Settings | ترتیبات</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="card p-4">
+        <h3 class="font-bold text-white mb-3">👤 Trader Profile</h3>
+        <div class="space-y-3">
+          <div><label class="text-xs text-slate-400">Your Name</label><input type="text" id="traderName" placeholder="آپ کا نام" /></div>
+          <div><label class="text-xs text-slate-400">Current Day</label><input type="number" id="setCurrentDay" min="1" max="60" value="1" /></div>
+          <div><label class="text-xs text-slate-400">City | شہر</label>
+            <select id="traderCity"><option>Khanewal - خانیوال</option><option>Multan - ملتان</option><option>Other</option></select>
+          </div>
+          <button onclick="saveProfile()" class="btn-green w-full">Save Profile</button>
+        </div>
+      </div>
+      <div class="card p-4">
+        <h3 class="font-bold text-white mb-3">🔔 Notifications</h3>
+        <div class="space-y-3 text-sm">
+          <label class="flex items-center gap-2"><input type="checkbox" checked class="w-4 h-4"> Breaking News Alerts</label>
+          <label class="flex items-center gap-2"><input type="checkbox" checked class="w-4 h-4"> Daily Lesson Reminder</label>
+          <label class="flex items-center gap-2"><input type="checkbox" checked class="w-4 h-4"> IRR Currency Updates</label>
+          <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Trade Signals</label>
+        </div>
+        <div class="mt-4 pt-4 border-t border-slate-700">
+          <h3 class="font-bold text-white mb-2">📦 App Version</h3>
+          <div class="text-sm text-slate-400">
+            <div>Version: <span id="appVersionDisplay" class="text-green-400">v${APP_VERSION}</span></div>
+            <div class="text-xs mt-1">Last Updated: ${APP_LAST_UPDATE}</div>
+            <div class="text-xs text-slate-500 mt-2">Auto-check for updates every ${UPDATE_CHECK_DAYS} days</div>
+          </div>
+          <button onclick="checkForUpdates()" class="mt-2 text-xs px-3 py-1 border border-slate-600 rounded hover:bg-slate-700">🔄 Check Now</button>
+        </div>
+      </div>
+        <div class="mt-4">
+          <h3 class="font-bold text-white mb-2">🌐 Interface Language</h3>
+          <div class="flex gap-2">
+            <button class="lang-btn active text-xs px-3 py-1 rounded">English + اردو</button>
+            <button class="lang-btn text-xs px-3 py-1 rounded">English Only</button>
+            <button class="lang-btn text-xs px-3 py-1 rounded">اردو Only</button>
+          </div>
+        </div>
+      </div>
+      <div class="card p-4">
+        <h3 class="font-bold text-white mb-3">⚡ Power Features</h3>
+        <div class="space-y-2">
+          <button onclick="toggleFocusMode()" class="w-full text-left text-sm px-3 py-2 border border-slate-600 rounded hover:bg-slate-700 flex justify-between">
+            <span>🎯 Focus Mode</span><span class="text-xs text-slate-400">Alt+F</span>
+          </button>
+          <button onclick="toggleFullscreen()" class="w-full text-left text-sm px-3 py-2 border border-slate-600 rounded hover:bg-slate-700 flex justify-between">
+            <span>🖥️ Fullscreen</span><span class="text-xs text-slate-400">F11</span>
+          </button>
+          <button onclick="exportBackup()" class="w-full text-left text-sm px-3 py-2 border border-slate-600 rounded hover:bg-slate-700 flex justify-between">
+            <span>📤 Export Data</span><span class="text-xs text-slate-400">Alt+E</span>
+          </button>
+          <button onclick="document.getElementById('importFile').click()" class="w-full text-left text-sm px-3 py-2 border border-slate-600 rounded hover:bg-slate-700 flex justify-between">
+            <span>📥 Import Data</span><span class="text-xs text-slate-400">Alt+I</span>
+          </button>
+          <input type="file" id="importFile" class="hidden" accept=".json" onchange="importBackup(event)">
+          <button onclick="showShortcuts()" class="w-full text-left text-sm px-3 py-2 border border-slate-600 rounded hover:bg-slate-700 flex justify-between">
+            <span>⌨️ Keyboard Shortcuts</span><span class="text-xs text-slate-400">?</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<!-- DAY MODAL -->
+<div id="dayModal" class="modal">
+  <div class="card w-full max-w-4xl mx-4 my-4 overflow-y-auto" style="max-height:90vh;">
+    <div class="sticky top-0 card p-4 flex items-center justify-between border-b border-slate-700 z-10">
+      <div>
+        <h2 class="text-lg font-black gradient-text" id="modalDayTitle">Day 1</h2>
+        <p class="text-xs text-slate-400" id="modalDayPhase">Phase 1: Basics</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="markDayComplete()" class="btn-green text-sm px-3">✅ Mark Complete</button>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-white text-2xl">&times;</button>
+      </div>
+    </div>
+    <div class="p-4">
+      <!-- Tabs -->
+      <div class="flex gap-4 border-b border-slate-700 mb-4 overflow-x-auto scrollbar-hide">
+        <button onclick="switchTab('lesson')" class="tab-btn active text-sm py-2 px-1 whitespace-nowrap" data-tab="lesson" id="btnLesson">📖 Lesson</button>
+        <button onclick="switchTab('study')" class="tab-btn text-sm py-2 px-1 whitespace-nowrap" data-tab="study" id="btnStudy">📄 Study Material</button>
+        <button onclick="switchTab('quiz')" class="tab-btn text-sm py-2 px-1 whitespace-nowrap" data-tab="quiz" id="btnQuiz">❓ Quiz (15 Questions)</button>
+        <button onclick="switchTab('notes')" class="tab-btn text-sm py-2 px-1 whitespace-nowrap" data-tab="notes" id="btnNotes">📝 My Notes</button>
+      </div>
+      <!-- Tab Content -->
+      <div id="paneLesson" class="tab-content" data-tab="lesson">
+        <div id="lessonContent"></div>
+      </div>
+      <div id="paneStudy" class="tab-content hidden" data-tab="study">
+        <div id="studyContent"></div>
+      </div>
+      <div id="paneQuiz" class="tab-content hidden" data-tab="quiz">
+        <div id="quizContent"></div>
+      </div>
+      <div id="paneNotes" class="tab-content hidden" data-tab="notes">
+        <div class="mb-3">
+          <label class="text-sm text-slate-400 urdu">اپنے نوٹس یہاں لکھیں</label>
+          <textarea id="userNotes" rows="12" placeholder="آج کے سبق کے نوٹس یہاں لکھیں..." class="mt-2"></textarea>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="saveNotes()" class="btn-green text-sm">💾 Save Notes</button>
+          <button onclick="downloadNotes()" class="btn-blue text-sm">⬇️ Download PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Zoom Dock (UI Size Control) -->
+<div id="zoomDockWrap" class="zoom-dock peek" aria-label="Zoom controls">
+  <div id="zoomDock" class="dock card p-2 flex flex-col items-center gap-2 glow-blue collapsed">
+    <button class="handle" onclick="toggleZoomDock()" title="Zoom / سائز">🔍</button>
+    <div class="pct" id="zoomPct">100%</div>
+
+    <button onclick="adjustZoom(-0.1)" title="Zoom Out">A−</button>
+    <input id="zoomRange" type="range" min="0.8" max="3" step="0.05" value="1" aria-label="UI Zoom">
+    <button onclick="adjustZoom(0.1)" title="Zoom In">A+</button>
+
+    <div class="extras flex flex-col items-center gap-2 mt-1">
+      <button onclick="setZoom(1.5)" title="150%">1.5×</button>
+      <button onclick="setZoom(2)" title="200%">2×</button>
+      <button onclick="setZoom(3)" title="300%">3×</button>
+      <button onclick="resetZoom()" title="Reset">⟲</button>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Mic Button -->
+<div class="floating-mic">
+  <button id="micBtn" class="mic-btn flex items-center justify-center text-2xl" onclick="toggleMic()" title="Voice Command">🎤</button>
+  <div id="micStatus" class="text-xs text-center text-slate-400 mt-1">Voice AI</div>
+</div>
+
+<!-- Voice Command Popup -->
+<div id="voicePopup" class="hidden fixed bottom-24 right-4 z-50 card p-3 w-72 glow">
+  <div class="text-xs text-green-400 font-bold mb-1">🎤 Voice Command Active</div>
+  <div id="voiceTranscript" class="text-sm text-white urdu"></div>
+  <div class="text-xs text-slate-500 mt-1">کہیں: "Go to Day 45" یا "Open News" یا "IRR buy"</div>
+</div>
+
+<!-- Floating Back to Top -->
+<div class="floating-top">
+  <button onclick="scrollToTop()" class="w-12 h-12 rounded-xl border border-slate-700 bg-slate-900/60 text-slate-200 hover:border-green-500 hover:text-green-400" title="Top / اوپر">↑</button>
+</div>
+
+<!-- Command Center / Palette (Ctrl+K) -->
+<div id="cmdModal" class="cmd-modal" onclick="if(event.target.id==='cmdModal') closeCommandPalette()">
+  <div class="cmd-panel card p-4 glow">
+    <div class="flex items-center justify-between gap-2 mb-2">
+      <div>
+        <div class="text-sm font-black text-white">⌘ Command Center</div>
+        <div class="text-[11px] text-slate-400 urdu">یہاں لکھیں: Day 45, News, Toolbox, Zoom 2, Export, Focus</div>
+      </div>
+      <button onclick="closeCommandPalette()" class="text-2xl text-slate-400 hover:text-white">&times;</button>
+    </div>
+
+    <input id="cmdInput" placeholder="Type a command… (مثال: day 12)" oninput="updateCommandResults()" onkeydown="if(event.key==='Enter') executeTopCommand()" />
+
+    <div class="mt-3 grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+      <button onclick="quickCmd('Day ' + currentDay)" class="px-3 py-2 rounded-lg border border-slate-700 hover:border-green-500">Today</button>
+      <button onclick="quickCmd('News')" class="px-3 py-2 rounded-lg border border-slate-700 hover:border-green-500">News</button>
+      <button onclick="quickCmd('Toolbox')" class="px-3 py-2 rounded-lg border border-slate-700 hover:border-green-500">Toolbox</button>
+      <button onclick="quickCmd('Export')" class="px-3 py-2 rounded-lg border border-slate-700 hover:border-green-500">Export</button>
+    </div>
+
+    <div id="cmdResults" class="mt-3 space-y-2 max-h-80 overflow-auto"></div>
+
+    <div class="text-[11px] text-slate-500 mt-3">
+      Shortcuts: <span class="font-mono">Ctrl+K</span> Command • <span class="font-mono">Esc</span> Close • Type <span class="font-mono">zoom 2</span>
+    </div>
+
+    <input id="importFile" type="file" accept="application/json" class="hidden" onchange="importDataFromFile(this.files[0])" />
+  </div>
+</div>
+
+<!-- Mobile Sidebar Overlay -->
+<div id="mobileOverlay" class="hidden fixed inset-0 z-40 bg-black/60" onclick="closeMobileSidebar()"></div>
+<div id="mobileSidebar" class="hidden fixed left-0 top-0 h-full z-50 sidebar card overflow-y-auto p-4" style="background:#0a0f1e;">
+  <div class="flex justify-between items-center mb-4">
+    <span class="font-bold text-green-400">Menu | مینو</span>
+    <button onclick="closeMobileSidebar()" class="text-2xl text-slate-400">&times;</button>
+  </div>
+  <nav class="space-y-1 text-sm">
+    <button onclick="showSection('dashboard');closeMobileSidebar()" class="w-full text-left px-3 py-2 rounded-lg hover:bg-green-900/20 text-green-400 font-semibold">📊 Dashboard</button>
+    <button onclick="showSection('curriculum');closeMobileSidebar()" class="w-full text-left px-3 py-2 rounded-lg hover:bg-green-900/20 text-slate-300">📚 60-Day Curriculum</button>
+    <button onclick="showSection('news');closeMobileSidebar()" class="w-full text-left px-3 py-2 rounded-lg hover:bg-green-900/20 text-slate-300">📰 Live News</button>
+    <button onclick="showSection('iranian');closeMobileSidebar()" class="w-full text-left px-3 py-2 rounded-lg hover:bg-red-900/20 text-red-400">🇮🇷 Iranian Currency</button>
+    <button onclick="showSection('toolbox');closeMobileSidebar()" class="w-full text-left px-3 py-2 rounded-lg hover:bg-blue-900/20 text-slate-300">🧰 Toolbox</button>
+    <button onclick="showSection('resources');closeMobileSidebar()" class="w-full text-left px-3 py-2 rounded-lg hover:bg-green-900/20 text-slate-300">🎓 Free Courses</button>
+    <button onclick="showSection('translator');closeMobileSidebar()" class="w-full text-left px-3 py-2 rounded-lg hover:bg-green-900/20 text-slate-300">🌐 Translator</button>
+    <button onclick="showSection('aiChat');closeMobileSidebar()" class="w-full text-left px-3 py-2 rounded-lg hover:bg-blue-900/20 text-slate-300">🤖 AI Assistant</button>
+    <button onclick="showSection('khanewal');closeMobileSidebar()" class="w-full text-left px-3 py-2 rounded-lg hover:bg-green-900/20 text-slate-300">📍 Khanewal & Multan</button>
+  </nav>
+</div>
+
+<script>
+// ============================================================
+// CORE DATA
+// ============================================================
+// ============================================================
+// VERSION & UPDATE SYSTEM
+// ============================================================
+const APP_VERSION = '2.1.0';
+const APP_LAST_UPDATE = '2026-04-16';
+const UPDATE_CHECK_DAYS = 10; // Check for updates every 10 days
+
+let currentDay = parseInt(localStorage.getItem('currentDay')) || 1;
+let completedDays = JSON.parse(localStorage.getItem('completedDays') || '[]');
+let autoUpdateInterval = null;
+let irrAutoUpdate = null;
+let recognition = null;
+let isRecording = false;
+let currentActiveSection = 'dashboard';
+
+// Version tracking state
+let versionState = JSON.parse(localStorage.getItem('versionState') || '{}');
+if (!versionState.lastUpdateCheck) {
+  versionState.lastUpdateCheck = Date.now();
+  versionState.lastNotifiedVersion = APP_VERSION;
+  localStorage.setItem('versionState', JSON.stringify(versionState));
+}
+let currentModalDay = 1;
+let currentTabId = 'lesson';
+// ========== VERSION & UPDATE TRACKING ==========
+const APP_VERSION = '2.0.0';
+const VERSION_DATE = '2026-04-16';
+const UPDATE_CHECK_INTERVAL_DAYS = 10;
+const GITHUB_REPO_URL = 'https://github.com/YOUR_USERNAME/forex-mastery-os'; // Update this with your GitHub Pages URL
+
+let currentQuizDay = 1;
+let quizAnswers = {};
+let userQuizScores = JSON.parse(localStorage.getItem('quizScores') || '{}');
+let newsAutoUpdate = true;
+let currentNewsFilter = 'all';
+let allNewsData = [];
+
+// ============================================================
+// MENTOR BROADCAST (WhatsApp/Telegram helper)
+// ============================================================
+let mentorStudents = JSON.parse(localStorage.getItem('mentorStudents') || '[]');
+let mentorSelectedIds = new Set(JSON.parse(localStorage.getItem('mentorSelectedIds') || '[]'));
+let mentorDraft = JSON.parse(localStorage.getItem('mentorDraft') || '{}');
+let mentorRec = null;
+let mentorIsRecording = false;
+
+// ============================================================
+// UI ZOOM (Size Control) — "2x/3x" + slider
+// ============================================================
+let uiZoom = (() => {
+  const v = parseFloat(localStorage.getItem('uiZoom') || '');
+  return Number.isFinite(v) ? v : null;
+})();
+
+function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
+
+function getDefaultZoom() {
+  // Bigger default across devices (you can still fine-tune from the Zoom Dock).
+  // Mobile: readable but not breaking layout. Tablet: a bit bigger. Laptop/Desktop: clearly bigger.
+  const w = window.innerWidth;
+  if (w >= 1280) return 1.70;
+  if (w >= 1024) return 1.60;
+  if (w >= 768) return 1.40;
+  return 1.25;
+}
+
+function applyZoom(z, save = true) {
+  uiZoom = clamp(Number(z) || 1, 0.8, 3);
+  document.documentElement.style.setProperty('--uiZoom', String(uiZoom));
+
+  const pct = document.getElementById('zoomPct');
+  if (pct) pct.textContent = `${Math.round(uiZoom * 100)}%`;
+  const range = document.getElementById('zoomRange');
+  if (range && String(range.value) !== String(uiZoom)) range.value = String(uiZoom);
+
+  if (save) localStorage.setItem('uiZoom', String(uiZoom));
+}
+
+function setZoom(z) { applyZoom(z, true); }
+function adjustZoom(delta) { applyZoom((uiZoom ?? getDefaultZoom()) + delta, true); }
+function resetZoom() {
+  localStorage.removeItem('uiZoom');
+  applyZoom(getDefaultZoom(), false);
+}
+
+let zoomDockTimer = null;
+const ZOOM_DOCK_AUTOHIDE_MS = 8000; // "8" seconds auto-hide (آپ کی بات کے مطابق)
+
+function isZoomDockOpen() {
+  // New key (open=1). Backward compatible with old collapsed key.
+  const openKey = localStorage.getItem('zoomDockOpen');
+  if (openKey === '1') return true;
+  if (openKey === '0') return false;
+  // fallback: old key
+  const oldCollapsed = localStorage.getItem('zoomDockCollapsed') === '1';
+  return !oldCollapsed;
+}
+
+function setZoomDockOpen(open, persist = true) {
+  const wrap = document.getElementById('zoomDockWrap');
+  const dock = document.getElementById('zoomDock');
+  if (!wrap || !dock) return;
+
+  if (open) {
+    wrap.classList.add('open');
+    wrap.classList.remove('peek');
+    dock.classList.remove('collapsed');
+    if (persist) localStorage.setItem('zoomDockOpen', '1');
+    scheduleZoomDockAutoHide();
+  } else {
+    wrap.classList.remove('open');
+    wrap.classList.add('peek');
+    dock.classList.add('collapsed');
+    if (persist) localStorage.setItem('zoomDockOpen', '0');
+  }
+}
+
+function scheduleZoomDockAutoHide() {
+  clearTimeout(zoomDockTimer);
+  zoomDockTimer = setTimeout(() => setZoomDockOpen(false, true), ZOOM_DOCK_AUTOHIDE_MS);
+}
+
+function toggleZoomDock() {
+  setZoomDockOpen(!isZoomDockOpen(), true);
+}
+
+function initZoomDock() {
+  // Apply zoom early
+  applyZoom(uiZoom ?? getDefaultZoom(), false);
+
+  const range = document.getElementById('zoomRange');
+  if (range) {
+    range.addEventListener('input', (e) => applyZoom(parseFloat(e.target.value), true));
+  }
+
+  const wrap = document.getElementById('zoomDockWrap');
+  const dock = document.getElementById('zoomDock');
+  if (!wrap || !dock) return;
+
+  // Default behavior:
+  // - Mobile: keep handle only (collapsed) so it never blocks the screen.
+  // - Desktop: remember last open state, but still auto-hide after inactivity.
+  const forceCollapsed = window.innerWidth < 768;
+  setZoomDockOpen(forceCollapsed ? false : isZoomDockOpen(), false);
+
+  // Any interaction keeps it visible and resets auto-hide
+  const keepAlive = () => {
+    if (wrap.classList.contains('open')) scheduleZoomDockAutoHide();
+  };
+
+  // If user interacts with the dock, open it (mobile-friendly) and keep alive.
+  dock.addEventListener('pointerdown', () => {
+    if (!wrap.classList.contains('open')) setZoomDockOpen(true, true);
+    scheduleZoomDockAutoHide();
+  });
+  dock.addEventListener('pointermove', keepAlive);
+  dock.addEventListener('wheel', keepAlive, { passive: true });
+
+  // On desktop, hovering should keep it open; leaving starts the timer.
+  dock.addEventListener('mouseenter', () => { if (window.innerWidth >= 768) { setZoomDockOpen(true, false); scheduleZoomDockAutoHide(); } });
+  dock.addEventListener('mouseleave', () => { if (window.innerWidth >= 768) scheduleZoomDockAutoHide(); });
+
+  // If you scroll the page, gently hide it back to handle-only after a moment.
+  window.addEventListener('scroll', () => {
+    if (!wrap.classList.contains('open')) return;
+    scheduleZoomDockAutoHide();
+  }, { passive: true });
+
+  // Responsive: collapse on resize to mobile.
+  window.addEventListener('resize', () => {
+    const isMobile = window.innerWidth < 768;
+    if (isMobile) setZoomDockOpen(false, false);
+  });
+}
+
+const days60 = [
+  // Phase 1: Days 1-30
+  { day:1, title:"Introduction to Forex & Price Action", urdu:"فاریکس کا تعارف اور پرائس ایکشن", phase:1, topic:"basics",
+    content:`<h3 class="text-lg font-bold text-green-400 mb-3">📊 Day 1: Introduction to Forex Market</h3>
+    <div class="space-y-4 text-sm">
+    <div class="card p-3"><strong class="text-green-400">What is Forex? | فاریکس کیا ہے؟</strong><p class="text-slate-300 mt-2 urdu">فاریکس (Foreign Exchange) دنیا کی سب سے بڑی مالیاتی مارکیٹ ہے جہاں روزانہ 6.6 ٹریلین ڈالر کا کاروبار ہوتا ہے۔ یہ ایک غیر مرکزی مارکیٹ ہے جو 24/5 کھلی رہتی ہے۔</p></div>
+    <div class="card p-3"><strong class="text-blue-400">Key Concepts | اہم تصورات</strong><ul class="text-slate-300 mt-2 space-y-1"><li>• <strong>Currency Pair:</strong> EUR/USD, GBP/USD, USD/JPY</li><li>• <strong>Base Currency:</strong> پہلی کرنسی (EUR in EUR/USD)</li><li>• <strong>Quote Currency:</strong> دوسری کرنسی (USD in EUR/USD)</li><li>• <strong>Pip:</strong> سب سے چھوٹی قیمت کی تبدیلی</li><li>• <strong>Spread:</strong> Buy اور Sell کا فرق</li></ul></div>
+    <div class="card p-3"><strong class="text-yellow-400">Market Sessions | مارکیٹ سیشن</strong><ul class="text-slate-300 mt-2 space-y-1"><li>🇦🇺 Sydney: 12:00 AM - 9:00 AM (PKT)</li><li>🇯🇵 Tokyo: 4:00 AM - 1:00 PM (PKT)</li><li>🇬🇧 London: 1:00 PM - 10:00 PM (PKT)</li><li>🇺🇸 New York: 6:00 PM - 3:00 AM (PKT)</li></ul></div>
+    <div class="card p-3 border border-green-500"><strong class="text-green-400">Price Action | پرائس ایکشن</strong><p class="text-slate-300 mt-2 urdu">پرائس ایکشن صرف price کی movement کو دیکھ کر ٹریڈ کرنا ہے - بغیر کسی indicator کے۔ یہ سب سے قدیم اور قابل اعتماد طریقہ ہے۔</p></div>
+    </div>`,
+    studyLinks:[{title:"BabyPips School of Pipsology",url:"https://www.babypips.com/learn/forex"},{title:"Investopedia Forex Guide",url:"https://www.investopedia.com/forex-trading-4427796"},{title:"YouTube: Forex Basics Urdu",url:"https://www.youtube.com/results?search_query=forex+basics+urdu"}]
+  },
+  { day:2, title:"MT5 Platform Navigation", urdu:"MT5 پلیٹ فارم نیویگیشن", phase:1, topic:"mt5",
+    content:`<h3 class="text-lg font-bold text-green-400 mb-3">📊 Day 2: MetaTrader 5 Navigation</h3>
+    <div class="space-y-4 text-sm">
+    <div class="card p-3"><strong class="text-green-400">MT5 Interface | MT5 انٹرفیس</strong><ul class="text-slate-300 mt-2 space-y-1"><li>• <strong>Market Watch:</strong> تمام کرنسی جوڑوں کی قیمتیں</li><li>• <strong>Navigator:</strong> اکاؤنٹس، EAs، Indicators</li><li>• <strong>Terminal:</strong> ٹریڈ، ہسٹری، نیوز</li><li>• <strong>Toolbox:</strong> MT5 اوزار</li></ul></div>
+    <div class="card p-3"><strong class="text-blue-400">Chart Types | چارٹ کی اقسام</strong><ul class="text-slate-300 mt-2 space-y-1"><li>• <strong>Candlestick:</strong> سب سے بہترین - مکمل معلومات</li><li>• <strong>Bar Chart:</strong> OHLC ڈیٹا</li><li>• <strong>Line Chart:</strong> صرف Closing Price</li></ul></div>
+    <div class="card p-3"><strong class="text-yellow-400">Timeframes | ٹائم فریم</strong><p class="urdu text-slate-300">M1, M5, M15, M30, H1, H4, D1, W1, MN - یہ سب ٹائم فریم ہیں۔ بڑے ٹریڈرز H4 اور D1 استعمال کرتے ہیں۔</p></div>
+    </div>`,
+    studyLinks:[{title:"MT5 Official Tutorial",url:"https://www.metatrader5.com/en/terminal/help"},{title:"MT5 Urdu Tutorial YouTube",url:"https://www.youtube.com/results?search_query=mt5+tutorial+urdu"}]
+  },
+  { day:3, title:"Candlestick Patterns - Part 1", urdu:"کینڈل اسٹک پیٹرن - حصہ اول", phase:1, topic:"basics",
+    content:`<h3 class="text-lg font-bold text-green-400 mb-3">🕯️ Day 3: Candlestick Patterns</h3>
+    <div class="space-y-4 text-sm">
+    <div class="card p-3"><strong class="text-green-400">Bullish Patterns | تیزی کے پیٹرن</strong><ul class="text-slate-300 mt-2 space-y-2"><li>🟢 <strong>Hammer:</strong> نیچے لمبی ٹیل - خریداری کا اشارہ</li><li>🟢 <strong>Bullish Engulfing:</strong> بڑی سبز کینڈل - طاقتور اشارہ</li><li>🟢 <strong>Morning Star:</strong> تین کینڈل پیٹرن - ریورسل</li><li>🟢 <strong>Doji:</strong> بازار کنفیوژن - انتظار کریں</li></ul></div>
+    <div class="card p-3"><strong class="text-red-400">Bearish Patterns | مندی کے پیٹرن</strong><ul class="text-slate-300 mt-2 space-y-2"><li>🔴 <strong>Shooting Star:</strong> اوپر لمبی ٹیل - بکواس اشارہ</li><li>🔴 <strong>Bearish Engulfing:</strong> بڑی سرخ کینڈل</li><li>🔴 <strong>Evening Star:</strong> تین کینڈل ریورسل</li><li>🔴 <strong>Dark Cloud Cover:</strong> مندی کا اشارہ</li></ul></div>
+    </div>`,
+    studyLinks:[{title:"Investopedia Candlestick Guide",url:"https://www.investopedia.com/trading/candlestick-charting-what-is-it/"},{title:"YouTube Candlestick Urdu",url:"https://www.youtube.com/results?search_query=candlestick+patterns+urdu+forex"}]
+  },
+  { day:4, title:"Support & Resistance Levels", urdu:"سپورٹ اور ریزسٹنس لیول", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">📊 Day 4: Support & Resistance</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">Support Level | سپورٹ لیول</strong><p class="text-slate-300 mt-2 urdu">وہ قیمت جہاں خریداری بڑھتی ہے اور قیمت اوپر جاتی ہے۔ یہ قیمت کا "فرش" ہے۔</p></div><div class="card p-3"><strong class="text-red-400">Resistance Level | ریزسٹنس لیول</strong><p class="text-slate-300 mt-2 urdu">وہ قیمت جہاں فروخت بڑھتی ہے اور قیمت نیچے آتی ہے۔ یہ قیمت کی "چھت" ہے۔</p></div><div class="card p-3 border border-yellow-500"><strong class="text-yellow-400">Key Rule | اہم اصول</strong><p class="text-slate-300 mt-2 urdu">جب Support ٹوٹتا ہے تو وہ Resistance بن جاتا ہے اور جب Resistance ٹوٹتی ہے تو وہ Support بن جاتی ہے۔</p></div></div>`,studyLinks:[{title:"Support & Resistance Tutorial",url:"https://www.babypips.com/learn/forex/support-and-resistance"},{title:"YouTube S&R Urdu",url:"https://www.youtube.com/results?search_query=support+resistance+forex+urdu"}]},
+  { day:5, title:"Trend Lines & Channels", urdu:"ٹرینڈ لائنز اور چینل", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">📈 Day 5: Trend Lines & Channels</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">Uptrend | اوپر رجحان</strong><p class="urdu text-slate-300">Higher Highs اور Higher Lows - قیمت اوپر جا رہی ہے۔ خریداری کا موقع!</p></div><div class="card p-3"><strong class="text-red-400">Downtrend | نیچے رجحان</strong><p class="urdu text-slate-300">Lower Highs اور Lower Lows - قیمت نیچے جا رہی ہے۔ فروخت کا موقع!</p></div><div class="card p-3"><strong class="text-yellow-400">Sideways | سائیڈ ویز</strong><p class="urdu text-slate-300">قیمت ایک range میں ہے۔ Support پر خریدیں، Resistance پر بیچیں۔</p></div></div>`,studyLinks:[{title:"Trend Lines Guide",url:"https://www.investopedia.com/terms/t/trendline.asp"}]},
+  { day:6, title:"Risk Management Fundamentals", urdu:"رسک مینجمنٹ کی بنیادیں", phase:1, topic:"risk",content:`<h3 class="text-lg font-bold text-green-400 mb-3">⚠️ Day 6: Risk Management</h3><div class="space-y-4 text-sm"><div class="card p-3 border border-red-500"><strong class="text-red-400">⚠️ Golden Rule | سنہری اصول</strong><p class="urdu text-slate-300 mt-2">کبھی بھی اپنے اکاؤنٹ کا 1-2% سے زیادہ خطرے میں نہ ڈالیں۔ یہ سب سے اہم اصول ہے!</p></div><div class="card p-3"><strong class="text-green-400">Position Sizing | پوزیشن سائزنگ</strong><ul class="text-slate-300 mt-2 space-y-1"><li>• Account $1000 - Risk per trade: $10-20</li><li>• Stop Loss لازمی ہے</li><li>• 1:2 یا 1:3 Risk to Reward Ratio</li></ul></div><div class="card p-3"><strong class="text-blue-400">Stop Loss & Take Profit</strong><p class="urdu text-slate-300 mt-2">Stop Loss: نقصان کی حد۔ Take Profit: منافع کا ہدف۔ یہ دونوں لازمی ہیں!</p></div></div>`,studyLinks:[{title:"Risk Management Guide",url:"https://www.babypips.com/learn/forex/risk-management"},{title:"YouTube Risk Management Urdu",url:"https://www.youtube.com/results?search_query=forex+risk+management+urdu"}]},
+  { day:7, title:"Moving Averages & Indicators", urdu:"موونگ ایوریج اور انڈیکیٹرز", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">📊 Day 7: Moving Averages</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">SMA (Simple Moving Average)</strong><p class="urdu text-slate-300 mt-2">قیمتوں کی اوسط - 20 SMA، 50 SMA، 200 SMA سب سے مشہور ہیں۔</p></div><div class="card p-3"><strong class="text-blue-400">EMA (Exponential Moving Average)</strong><p class="urdu text-slate-300 mt-2">حالیہ قیمتوں کو زیادہ اہمیت دیتا ہے - 9 EMA، 21 EMA سب سے اہم۔</p></div><div class="card p-3"><strong class="text-yellow-400">Golden Cross & Death Cross</strong><p class="urdu text-slate-300 mt-2">Golden Cross: خریداری سگنل۔ Death Cross: فروخت سگنل۔</p></div></div>`,studyLinks:[]},
+  { day:8, title:"RSI & MACD Indicators", urdu:"RSI اور MACD انڈیکیٹرز", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">📊 Day 8: RSI & MACD</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">RSI (Relative Strength Index)</strong><ul class="text-slate-300 mt-2 space-y-1"><li>• RSI > 70: Overbought - بیچنے کا وقت</li><li>• RSI < 30: Oversold - خریدنے کا وقت</li><li>• RSI 50: Neutral</li></ul></div><div class="card p-3"><strong class="text-blue-400">MACD</strong><p class="urdu text-slate-300 mt-2">MACD Line اور Signal Line کا Crossover - خریداری اور فروخت کے سگنل دیتا ہے۔</p></div></div>`,studyLinks:[]},
+  { day:9, title:"Fibonacci Retracement", urdu:"فبوناچی ریٹریسمنٹ", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">🌀 Day 9: Fibonacci Retracement</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">Key Fibonacci Levels</strong><ul class="text-slate-300 mt-2 space-y-1"><li>• 23.6% - کمزور سپورٹ</li><li>• 38.2% - درمیانی سپورٹ</li><li>• 50.0% - اہم سطح</li><li>• 61.8% - Golden Ratio - سب سے طاقتور!</li><li>• 78.6% - گہری سپورٹ</li></ul></div></div>`,studyLinks:[]},
+  { day:10, title:"Chart Patterns - Triangles & Flags", urdu:"چارٹ پیٹرن - مثلث اور جھنڈے", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">📐 Day 10: Chart Patterns</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">Continuation Patterns</strong><ul class="text-slate-300 mt-2 space-y-1"><li>🔺 Triangle (Ascending/Descending/Symmetrical)</li><li>🚩 Flag Pattern - مضبوط چال کے بعد</li><li>📐 Pennant - چھوٹا consolidation</li></ul></div><div class="card p-3"><strong class="text-red-400">Reversal Patterns</strong><ul class="text-slate-300 mt-2 space-y-1"><li>👤 Head & Shoulders - سب سے مشہور</li><li>↩️ Double Top/Bottom</li><li>🔔 Rounding Top/Bottom</li></ul></div></div>`,studyLinks:[]},
+  { day:11, title:"Breakout Trading Strategy", urdu:"بریک آؤٹ ٹریڈنگ حکمت عملی", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">💥 Day 11: Breakout Trading</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">Valid Breakout | درست بریک آؤٹ</strong><ul class="text-slate-300 mt-2 space-y-1"><li>• Volume بڑھنا چاہیے</li><li>• Candle Close ہونی چاہیے</li><li>• Retest کا انتظار کریں</li></ul></div><div class="card p-3"><strong class="text-red-400">False Breakout | جھوٹا بریک آؤٹ</strong><p class="urdu text-slate-300 mt-2">Fakeout - جب قیمت level توڑتی ہے لیکن واپس آ جاتی ہے۔ SMC میں یہ بہت اہم ہے!</p></div></div>`,studyLinks:[]},
+  { day:12, title:"Forex Pairs & Correlations", urdu:"فاریکس جوڑے اور ارتباط", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">💱 Day 12: Currency Pairs</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">Major Pairs | بڑے جوڑے</strong><ul class="text-slate-300 mt-2 space-y-1"><li>EUR/USD - Euro/Dollar - سب سے زیادہ ٹریڈ</li><li>GBP/USD - Pound/Dollar</li><li>USD/JPY - Dollar/Yen</li><li>USD/CHF - Dollar/Swiss Franc</li></ul></div><div class="card p-3"><strong class="text-blue-400">Correlations | ارتباط</strong><p class="urdu text-slate-300 mt-2">EUR/USD اور USD/CHF ہمیشہ مخالف سمت چلتے ہیں۔ EUR/USD اور GBP/USD اکثر ایک ساتھ چلتے ہیں۔</p></div></div>`,studyLinks:[]},
+  { day:13, title:"Trading Psychology - Part 1", urdu:"ٹریڈنگ نفسیات - حصہ اول", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">🧠 Day 13: Trading Psychology</h3><div class="space-y-4 text-sm"><div class="card p-3 border border-red-500"><strong class="text-red-400">FOMO (Fear of Missing Out)</strong><p class="urdu text-slate-300 mt-2">مواقع کھونے کا ڈر - سب سے بڑی غلطی۔ ہر ٹریڈ نہ لیں!</p></div><div class="card p-3 border border-yellow-500"><strong class="text-yellow-400">Revenge Trading</strong><p class="urdu text-slate-300 mt-2">نقصان کے بعد فوری منافع کمانے کی کوشش - بہت خطرناک!</p></div><div class="card p-3 border border-green-500"><strong class="text-green-400">Discipline | نظم و ضبط</strong><p class="urdu text-slate-300 mt-2">ٹریڈنگ پلان پر قائم رہیں۔ جذبات کو دور رکھیں۔</p></div></div>`,studyLinks:[]},
+  { day:14, title:"Demo Account Practice", urdu:"ڈیمو اکاؤنٹ مشق", phase:1, topic:"mt5",content:`<h3 class="text-lg font-bold text-green-400 mb-3">💻 Day 14: Demo Trading</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">Why Demo? | ڈیمو کیوں؟</strong><p class="urdu text-slate-300 mt-2">ڈیمو اکاؤنٹ سے آپ بغیر نقصان کے ٹریڈنگ سیکھتے ہیں۔ کم از کم 3 ماہ ڈیمو ٹریڈ کریں۔</p></div><div class="card p-3"><strong class="text-blue-400">Where to Open Demo?</strong><ul class="text-slate-300 mt-2 space-y-1"><li><a href="https://www.exness.com" target="_blank" class="text-blue-400 underline">Exness Demo Account</a></li><li><a href="https://www.xm.com" target="_blank" class="text-blue-400 underline">XM Demo Account</a></li><li><a href="https://www.fbs.com" target="_blank" class="text-blue-400 underline">FBS Demo Account</a></li></ul></div></div>`,studyLinks:[]},
+  { day:15, title:"Pivot Points & Key Levels", urdu:"پیوٹ پوائنٹس اور اہم سطحیں", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">📌 Day 15: Pivot Points</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">Daily Pivot Calculation</strong><ul class="text-slate-300 mt-2 space-y-1"><li>PP = (High + Low + Close) / 3</li><li>R1 = 2×PP - Low | S1 = 2×PP - High</li><li>R2 = PP + (High - Low) | S2 = PP - (High - Low)</li></ul></div></div>`,studyLinks:[]},
+  { day:16, title:"Multiple Timeframe Analysis", urdu:"متعدد ٹائم فریم تجزیہ", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">⏰ Day 16: Multi-Timeframe Analysis</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">Top-Down Approach</strong><p class="urdu text-slate-300 mt-2">بڑے ٹائم فریم سے چھوٹے ٹائم فریم کی طرف تجزیہ کریں۔ D1 → H4 → H1 → M15</p></div></div>`,studyLinks:[]},
+  { day:17, title:"Volume Analysis", urdu:"والیوم تجزیہ", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">📊 Day 17: Volume Analysis</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">Volume کی اہمیت</strong><p class="urdu text-slate-300 mt-2">زیادہ والیوم = مضبوط move۔ کم والیوم = کمزور move۔ Breakout کے ساتھ زیادہ والیوم ہونی چاہیے۔</p></div></div>`,studyLinks:[]},
+  { day:18, title:"Economic News Impact", urdu:"اقتصادی خبروں کا اثر", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">📰 Day 18: News Trading</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-red-400">High-Impact News | اہم خبریں</strong><ul class="text-slate-300 mt-2 space-y-1"><li>🔴 NFP (Non-Farm Payrolls) - ہر پہلا جمعہ</li><li>🔴 FOMC Rate Decision</li><li>🔴 CPI (Inflation Data)</li><li>🔴 GDP Reports</li></ul></div><div class="card p-3"><strong class="text-yellow-400">احتیاط</strong><p class="urdu text-slate-300 mt-2">بڑی خبروں سے پہلے position نہ لیں۔ Spread بڑھ جاتا ہے۔</p></div></div>`,studyLinks:[]},
+  { day:19, title:"Bollinger Bands Strategy", urdu:"بولنگر بینڈز حکمت عملی", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">📊 Day 19: Bollinger Bands</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">Bollinger Bands</strong><ul class="text-slate-300 mt-2 space-y-1"><li>• Upper Band - خریدنے کی حد سے اوپر</li><li>• Middle Band (20 SMA) - مرکزی لائن</li><li>• Lower Band - بیچنے کی حد سے نیچے</li><li>• Squeeze - بڑی move آنے والی ہے!</li></ul></div></div>`,studyLinks:[]},
+  { day:20, title:"Stochastic & CCI Indicators", urdu:"اسٹوکاسٹک اور CCI", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">📊 Day 20: Stochastic & CCI</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">Stochastic Oscillator</strong><p class="urdu text-slate-300 mt-2">80 سے اوپر = Overbought۔ 20 سے نیچے = Oversold۔ Crossover = سگنل۔</p></div><div class="card p-3"><strong class="text-blue-400">CCI (Commodity Channel Index)</strong><p class="urdu text-slate-300 mt-2">+100 سے اوپر = Overbought۔ -100 سے نیچے = Oversold۔</p></div></div>`,studyLinks:[]},
+  { day:21, title:"Trade Journal & Record Keeping", urdu:"ٹریڈ جرنل اور ریکارڈ", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">📓 Day 21: Trade Journal</h3><div class="space-y-4 text-sm"><div class="card p-3 border border-green-500"><strong class="text-green-400">کیوں ضروری ہے؟</strong><p class="urdu text-slate-300 mt-2">ہر ٹریڈ ریکارڈ کریں۔ غلطیاں سیکھیں۔ بہترین ٹریڈرز ہمیشہ جرنل رکھتے ہیں۔</p></div><div class="card p-3"><strong class="text-blue-400">Journal میں کیا لکھیں؟</strong><ul class="text-slate-300 mt-2 space-y-1"><li>• Date, Pair, Direction</li><li>• Entry, Stop Loss, Take Profit</li><li>• Result (Win/Loss)</li><li>• Notes & Lessons Learned</li></ul></div></div>`,studyLinks:[]},
+  { day:22, title:"Money Management Rules", urdu:"منی مینجمنٹ اصول", phase:1, topic:"risk",content:`<h3 class="text-lg font-bold text-green-400 mb-3">💰 Day 22: Money Management</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">1% Rule</strong><p class="urdu text-slate-300 mt-2">ہر ٹریڈ میں صرف 1% خطرہ۔ اگر $1000 ہے تو $10 زیادہ سے زیادہ risk۔</p></div><div class="card p-3"><strong class="text-blue-400">Lot Size Calculation</strong><p class="text-slate-300 mt-2">Lot Size = (Account × Risk%) / (Stop Loss in pips × Pip Value)</p></div></div>`,studyLinks:[]},
+  { day:23, title:"Trading Plan Creation", urdu:"ٹریڈنگ پلان بنانا", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">📋 Day 23: Trading Plan</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">ٹریڈنگ پلان میں کیا ہو؟</strong><ul class="text-slate-300 mt-2 space-y-1"><li>• کون سے جوڑے ٹریڈ کریں گے</li><li>• کون سا ٹائم فریم</li><li>• Entry Rules</li><li>• Exit Rules</li><li>• Risk per Trade</li><li>• Daily Loss Limit</li></ul></div></div>`,studyLinks:[]},
+  { day:24, title:"Scalping Strategy", urdu:"اسکیلپنگ حکمت عملی", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">⚡ Day 24: Scalping</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">Scalping کیا ہے؟</strong><p class="urdu text-slate-300 mt-2">چھوٹے منافع پر بہت ساری ٹریڈز - M1، M5 ٹائم فریم۔ تیز انٹرنیٹ اور کم spread ضروری۔</p></div></div>`,studyLinks:[]},
+  { day:25, title:"Swing Trading Strategy", urdu:"سوئنگ ٹریڈنگ حکمت عملی", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">🌊 Day 25: Swing Trading</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">Swing Trading</strong><p class="urdu text-slate-300 mt-2">کئی دن یا ہفتوں تک ٹریڈ رکھنا۔ H4 اور D1 ٹائم فریم۔ Pakistan کے لیے بہترین!</p></div></div>`,studyLinks:[]},
+  { day:26, title:"Price Action - Pin Bars", urdu:"پرائس ایکشن - پن بارز", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">📌 Day 26: Pin Bars</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">Bullish Pin Bar | تیزی پن بار</strong><p class="urdu text-slate-300 mt-2">نیچے لمبی ٹیل - خریداروں نے قیمت واپس اوپر دھکیلی۔ مضبوط خریداری سگنل۔</p></div><div class="card p-3"><strong class="text-red-400">Bearish Pin Bar | مندی پن بار</strong><p class="urdu text-slate-300 mt-2">اوپر لمبی ٹیل - فروخت کنندگان نے قیمت نیچے دھکیلی۔ مضبوط فروخت سگنل۔</p></div></div>`,studyLinks:[]},
+  { day:27, title:"Inside Bars & Outside Bars", urdu:"انسائیڈ بار اور آؤٹ سائیڈ بار", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">📊 Day 27: Inside & Outside Bars</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">Inside Bar</strong><p class="urdu text-slate-300 mt-2">جب کینڈل پچھلی کینڈل کے اندر ہو۔ Consolidation اور Breakout سگنل۔</p></div></div>`,studyLinks:[]},
+  { day:28, title:"Advanced Risk Reward Ratios", urdu:"ایڈوانس رسک ریوارڈ", phase:1, topic:"risk",content:`<h3 class="text-lg font-bold text-green-400 mb-3">⚖️ Day 28: Risk/Reward Ratios</h3><div class="space-y-4 text-sm"><div class="card p-3 border border-green-500"><strong class="text-green-400">1:3 Ratio کیوں؟</strong><p class="urdu text-slate-300 mt-2">اگر آپ 10 میں سے 4 ٹریڈ جیتیں اور 1:3 ratio استعمال کریں تو بھی منافع میں رہیں گے!</p></div></div>`,studyLinks:[]},
+  { day:29, title:"Backtesting Strategies", urdu:"بیک ٹیسٹنگ حکمت عملی", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">🔙 Day 29: Backtesting</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">Backtesting کیا ہے؟</strong><p class="urdu text-slate-300 mt-2">پرانے ڈیٹا پر اپنی strategy آزمانا۔ MT5 Strategy Tester استعمال کریں۔</p></div></div>`,studyLinks:[]},
+  { day:30, title:"Phase 1 Review & Assessment", urdu:"مرحلہ اول جائزہ", phase:1, topic:"basics",content:`<h3 class="text-lg font-bold text-green-400 mb-3">✅ Day 30: Phase 1 Complete!</h3><div class="space-y-4 text-sm"><div class="card p-3 border border-green-500"><strong class="text-green-400">مبارک ہو! آپ نے Phase 1 مکمل کی!</strong><p class="urdu text-slate-300 mt-2">30 دن کی محنت کا صلہ - آپ نے بنیادی فاریکس ٹریڈنگ سیکھی۔ اب Phase 2 - Advanced SMC شروع ہوگا!</p></div><div class="card p-3"><strong class="text-blue-400">Phase 2 Preview</strong><ul class="text-slate-300 mt-2 space-y-1"><li>🧱 Order Blocks</li><li>💧 Liquidity Concepts</li><li>📊 Smart Money Concepts (SMC)</li><li>🏦 Bank-Level Execution</li><li>🎯 ICT Concepts</li></ul></div></div>`,studyLinks:[]},
+  // Phase 2: Days 31-60
+  { day:31, title:"Introduction to SMC (Smart Money Concepts)", urdu:"SMC کا تعارف", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">🏦 Day 31: Smart Money Concepts</h3><div class="space-y-4 text-sm"><div class="card p-3 border border-blue-500"><strong class="text-blue-400">SMC کیا ہے؟</strong><p class="urdu text-slate-300 mt-2">Smart Money Concepts - بڑے بینکوں اور ادارہ جاتی ٹریڈرز کے طریقہ کار کو سمجھنا۔ خردہ ٹریڈرز کو جان بوجھ کر نقصان پہنچایا جاتا ہے!</p></div><div class="card p-3"><strong class="text-green-400">Retail vs Smart Money</strong><ul class="text-slate-300 mt-2 space-y-1"><li>Retail: indicators، patterns</li><li>Smart Money: Liquidity، Order Flow، Imbalances</li></ul></div></div>`,studyLinks:[{title:"ICT YouTube Channel",url:"https://www.youtube.com/@InnerCircleTrader"},{title:"SMC Concepts Guide",url:"https://www.youtube.com/results?search_query=SMC+smart+money+concepts+urdu"}]},
+  { day:32, title:"Order Blocks - Theory", urdu:"آرڈر بلاکس - نظریہ", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">🧱 Day 32: Order Blocks</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">Order Block کیا ہے؟</strong><p class="urdu text-slate-300 mt-2">وہ جگہ جہاں بڑے اداروں نے بڑی orders لگائی ہیں۔ قیمت واپس آنے پر یہ اہم levels ہیں۔</p></div><div class="card p-3"><strong class="text-green-400">Bullish Order Block</strong><p class="urdu text-slate-300 mt-2">آخری bearish candle جس کے بعد مضبوط bullish move آئی۔ یہ support کا کام کرتی ہے۔</p></div><div class="card p-3"><strong class="text-red-400">Bearish Order Block</strong><p class="urdu text-slate-300 mt-2">آخری bullish candle جس کے بعد مضبوط bearish move آئی۔ یہ resistance کا کام کرتی ہے۔</p></div></div>`,studyLinks:[]},
+  { day:33, title:"Liquidity Concepts", urdu:"لیکویڈیٹی تصورات", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">💧 Day 33: Liquidity</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">Liquidity کیا ہے؟</strong><p class="urdu text-slate-300 mt-2">وہ جگہ جہاں stop-loss orders جمع ہوتی ہیں۔ Smart Money ان orders کو لینے کے لیے قیمت کو وہاں لے جاتی ہے۔</p></div><div class="card p-3"><strong class="text-green-400">Buy-Side Liquidity (BSL)</strong><p class="urdu text-slate-300 mt-2">Swing Highs کے اوپر - short sellers کے stop-loss۔</p></div><div class="card p-3"><strong class="text-red-400">Sell-Side Liquidity (SSL)</strong><p class="urdu text-slate-300 mt-2">Swing Lows کے نیچے - long traders کے stop-loss۔</p></div></div>`,studyLinks:[]},
+  { day:34, title:"Market Structure - BOS & CHOCH", urdu:"مارکیٹ اسٹرکچر", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">📊 Day 34: Market Structure</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">BOS (Break of Structure)</strong><p class="urdu text-slate-300 mt-2">جب قیمت پچھلی High یا Low توڑے - trend جاری ہے۔</p></div><div class="card p-3"><strong class="text-green-400">CHOCH (Change of Character)</strong><p class="urdu text-slate-300 mt-2">جب trend بدلنے کا اشارہ ملے - نئی direction!</p></div></div>`,studyLinks:[]},
+  { day:35, title:"Fair Value Gaps (FVG)", urdu:"فیئر ویلیو گیپس", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">⬜ Day 35: Fair Value Gaps</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">FVG کیا ہے؟</strong><p class="urdu text-slate-300 mt-2">جب قیمت بہت تیزی سے چلتی ہے تو درمیان میں خالی جگہ بن جاتی ہے۔ قیمت واپس آ کر یہ gap پُر کرتی ہے۔</p></div></div>`,studyLinks:[]},
+  { day:36, title:"Imbalances & Inefficiencies", urdu:"عدم توازن اور کمزوریاں", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">⚡ Day 36: Imbalances</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">Imbalance کیا ہے؟</strong><p class="urdu text-slate-300 mt-2">قیمت کی حرکت میں عدم توازن۔ Smart Money یہاں واپس آتی ہے۔ FVG اور Imbalance ایک جیسے ہیں۔</p></div></div>`,studyLinks:[]},
+  { day:37, title:"ICT Concepts - Kill Zones", urdu:"ICT - کل زونز", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">🎯 Day 37: ICT Kill Zones</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">Kill Zones (PKT Time)</strong><ul class="text-slate-300 mt-2 space-y-1"><li>🕐 London Open: 1:00 PM - 3:00 PM PKT</li><li>🕐 New York Open: 6:00 PM - 9:00 PM PKT</li><li>🕐 London Close: 9:00 PM - 10:00 PM PKT</li><li>🕐 Asia Session: 4:00 AM - 7:00 AM PKT</li></ul></div></div>`,studyLinks:[]},
+  { day:38, title:"Premium & Discount Zones", urdu:"پریمیم اور ڈسکاؤنٹ زونز", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">💰 Day 38: Premium & Discount</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-red-400">Premium Zone</strong><p class="urdu text-slate-300 mt-2">قیمت کے 50% سے اوپر - مہنگا علاقہ۔ یہاں SELL کریں۔</p></div><div class="card p-3"><strong class="text-green-400">Discount Zone</strong><p class="urdu text-slate-300 mt-2">قیمت کے 50% سے نیچے - سستا علاقہ۔ یہاں BUY کریں۔</p></div></div>`,studyLinks:[]},
+  { day:39, title:"Inducement & Stop Hunt", urdu:"انڈیوسمنٹ اور اسٹاپ ہنٹ", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">🎭 Day 39: Inducement</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-red-400">Stop Hunt | اسٹاپ ہنٹ</strong><p class="urdu text-slate-300 mt-2">Smart Money retail traders کے stop-loss target کرتی ہے۔ یہ Liquidity لینے کے لیے ہوتا ہے۔</p></div></div>`,studyLinks:[]},
+  { day:40, title:"Displacement & Momentum", urdu:"ڈسپلیسمنٹ اور مومینٹم", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">⚡ Day 40: Displacement</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">Displacement</strong><p class="urdu text-slate-300 mt-2">قیمت کی تیز اور مضبوط movement - Smart Money کی شناخت کا طریقہ۔</p></div></div>`,studyLinks:[]},
+  { day:41, title:"Entry Models - ICT", urdu:"انٹری ماڈلز", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">🎯 Day 41: Entry Models</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">2022 ICT Model</strong><ul class="text-slate-300 mt-2 space-y-1"><li>1. Identify HTF Bias</li><li>2. Wait for Kill Zone</li><li>3. Look for Liquidity Sweep</li><li>4. Enter on Retracement to OB/FVG</li></ul></div></div>`,studyLinks:[]},
+  { day:42, title:"SMC Trade Setup", urdu:"SMC ٹریڈ سیٹ اپ", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">🏆 Day 42: Complete SMC Setup</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">مکمل SMC Setup</strong><ol class="text-slate-300 mt-2 space-y-1 list-decimal list-inside"><li>D1/H4 پر trend identify کریں</li><li>Liquidity pools نشان لگائیں</li><li>Order Blocks تلاش کریں</li><li>FVG تلاش کریں</li><li>Kill Zone کا انتظار کریں</li><li>LTF پر CHoCH کا انتظار کریں</li></ol></div></div>`,studyLinks:[]},
+  { day:43, title:"Advanced Order Block Trading", urdu:"ایڈوانس آرڈر بلاک", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">🧱 Day 43: Advanced OB</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">OB Mitigation</strong><p class="urdu text-slate-300 mt-2">جب قیمت Order Block پر واپس آتی ہے تو entry کا موقع ملتا ہے۔</p></div></div>`,studyLinks:[]},
+  { day:44, title:"Bank-Level Trade Execution", urdu:"بینک لیول ٹریڈ", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">🏦 Day 44: Bank Level Execution</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">بینکوں کا طریقہ</strong><p class="urdu text-slate-300 mt-2">بڑے بینک چھوٹے چھوٹے حصوں میں position بناتے ہیں۔ VWAP، Institutional Levels پر کام کرتے ہیں۔</p></div></div>`,studyLinks:[]},
+  { day:45, title:"Wyckoff Method", urdu:"وائیکاف طریقہ", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">📊 Day 45: Wyckoff Method</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">Wyckoff Phases</strong><ul class="text-slate-300 mt-2 space-y-1"><li>Phase A: Stopping the previous trend</li><li>Phase B: Building the cause</li><li>Phase C: Test (Spring or UTAD)</li><li>Phase D: Markup/Markdown</li><li>Phase E: Distribution/Accumulation</li></ul></div></div>`,studyLinks:[]},
+  { day:46, title:"Supply & Demand Zones", urdu:"سپلائی اور ڈیمانڈ زونز", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">📦 Day 46: Supply & Demand</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-green-400">Demand Zone</strong><p class="urdu text-slate-300 mt-2">وہ جگہ جہاں بہت زیادہ خریداری ہے - قیمت یہاں سے اوپر جاتی ہے۔</p></div><div class="card p-3"><strong class="text-red-400">Supply Zone</strong><p class="urdu text-slate-300 mt-2">وہ جگہ جہاں بہت زیادہ فروخت ہے - قیمت یہاں سے نیچے جاتی ہے۔</p></div></div>`,studyLinks:[]},
+  { day:47, title:"Confluence Trading", urdu:"کنفلوئنس ٹریڈنگ", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">🎯 Day 47: Confluence</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">Confluence کیا ہے؟</strong><p class="urdu text-slate-300 mt-2">جب ایک ہی جگہ پر کئی سگنل ملیں - OB + FVG + Liquidity = مضبوط confluence!</p></div></div>`,studyLinks:[]},
+  { day:48, title:"Advanced SMC Patterns", urdu:"ایڈوانس SMC پیٹرن", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">🏆 Day 48: Advanced SMC</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">Advanced Concepts</strong><ul class="text-slate-300 mt-2 space-y-1"><li>• Breaker Blocks</li><li>• Mitigation Blocks</li><li>• Rejection Blocks</li><li>• Propulsion Blocks</li></ul></div></div>`,studyLinks:[]},
+  { day:49, title:"Institutional Order Flow", urdu:"ادارہ جاتی آرڈر فلو", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">🏛️ Day 49: Institutional Flow</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">Institutional Flow</strong><p class="urdu text-slate-300 mt-2">بڑے ادارے کیسے market میں داخل ہوتے ہیں۔ COT Report، Open Interest۔</p></div></div>`,studyLinks:[]},
+  { day:50, title:"Half-Way Mark - Advanced Review", urdu:"آدھی راہ - ایڈوانس جائزہ", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">🌟 Day 50: Advanced Review</h3><div class="space-y-4 text-sm"><div class="card p-3 border border-blue-500"><strong class="text-blue-400">آپ نے کیا سیکھا؟</strong><ul class="text-slate-300 mt-2 space-y-1"><li>✅ SMC Concepts</li><li>✅ Order Blocks</li><li>✅ Liquidity</li><li>✅ FVG</li><li>✅ Kill Zones</li></ul></div></div>`,studyLinks:[]},
+  { day:51, title:"Building a Complete Trading System", urdu:"مکمل ٹریڈنگ سسٹم", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">⚙️ Day 51: Complete System</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">مکمل سسٹم</strong><ol class="text-slate-300 mt-2 space-y-1 list-decimal list-inside"><li>Market Analysis (HTF)</li><li>Kill Zone Identification</li><li>Liquidity Hunt</li><li>Order Block/FVG Entry</li><li>Risk Management</li><li>Trade Management</li></ol></div></div>`,studyLinks:[]},
+  { day:52, title:"Advanced Risk Management in SMC", urdu:"SMC میں ایڈوانس رسک", phase:2, topic:"risk",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">⚠️ Day 52: SMC Risk Management</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">SMC Stop Loss Placement</strong><p class="urdu text-slate-300 mt-2">Stop Loss ہمیشہ Order Block کے نیچے/اوپر رکھیں۔ Liquidity کے پیچھے stop نہ رکھیں!</p></div></div>`,studyLinks:[]},
+  { day:53, title:"Live Trade Analysis", urdu:"لائیو ٹریڈ تجزیہ", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">📊 Day 53: Live Analysis</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">Live Trade Checklist</strong><ul class="text-slate-300 mt-2 space-y-1"><li>☐ HTF Bias confirmed?</li><li>☐ In Kill Zone?</li><li>☐ Liquidity taken?</li><li>☐ CHoCH on LTF?</li><li>☐ OB/FVG present?</li><li>☐ Risk calculated?</li></ul></div></div>`,studyLinks:[]},
+  { day:54, title:"Crypto & Commodity SMC", urdu:"کرپٹو اور کموڈیٹی SMC", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">₿ Day 54: Crypto & Commodities</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">SMC Gold (XAUUSD)</strong><p class="urdu text-slate-300 mt-2">سونے میں SMC بہت اچھا کام کرتا ہے۔ Liquidity zones بہت واضح ہوتی ہیں۔</p></div></div>`,studyLinks:[]},
+  { day:55, title:"Prop Trading & Funding", urdu:"پروپ ٹریڈنگ اور فنڈنگ", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">💰 Day 55: Prop Trading</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">Prop Firms</strong><ul class="text-slate-300 mt-2 space-y-1"><li><a href="https://www.ftmo.com" target="_blank" class="text-blue-400 underline">FTMO</a> - سب سے مشہور</li><li><a href="https://www.myfundedtrader.com" target="_blank" class="text-blue-400 underline">MyFundedTrader</a></li><li><a href="https://topstep.com" target="_blank" class="text-blue-400 underline">TopStep</a></li></ul></div></div>`,studyLinks:[]},
+  { day:56, title:"Market Maker Model", urdu:"مارکیٹ میکر ماڈل", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">🏭 Day 56: Market Maker Model</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">Market Maker Algorithm</strong><p class="urdu text-slate-300 mt-2">Market Maker Algorithm ایک خاص pattern میں چلتا ہے - Consolidation → Manipulation → Distribution</p></div></div>`,studyLinks:[]},
+  { day:57, title:"Advanced Backtesting & Forward Testing", urdu:"ایڈوانس بیک ٹیسٹنگ", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">🔙 Day 57: Advanced Testing</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">Testing Protocol</strong><ul class="text-slate-300 mt-2 space-y-1"><li>• 6 ماہ Backtest</li><li>• 3 ماہ Forward Test (Demo)</li><li>• Win Rate > 50% ہونا چاہیے</li><li>• Profit Factor > 1.5</li></ul></div></div>`,studyLinks:[]},
+  { day:58, title:"Building Your Trading Business", urdu:"ٹریڈنگ کاروبار", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">🏢 Day 58: Trading as Business</h3><div class="space-y-4 text-sm"><div class="card p-3"><strong class="text-blue-400">Professional Mindset</strong><p class="urdu text-slate-300 mt-2">ٹریڈنگ ایک کاروبار ہے - جذبات نہیں، منصوبہ بندی کریں، ٹیکس حساب کریں، ریکارڈ رکھیں۔</p></div></div>`,studyLinks:[]},
+  { day:59, title:"Final Strategy Refinement", urdu:"آخری حکمت عملی کی بہتری", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-blue-400 mb-3">🎯 Day 59: Final Refinement</h3><div class="space-y-4 text-sm"><div class="card p-3 border border-blue-500"><strong class="text-blue-400">آپ کی Strategy چیک کریں</strong><p class="urdu text-slate-300 mt-2">60 دن میں سیکھی تمام چیزوں کا جائزہ لیں۔ اپنی strategy کو final کریں۔ Demo پر 1 ماہ test کریں پھر real account کھولیں۔</p></div></div>`,studyLinks:[]},
+  { day:60, title:"GRADUATION DAY - Professional Trader", urdu:"گریجویشن - پروفیشنل ٹریڈر", phase:2, topic:"smc",content:`<h3 class="text-lg font-bold text-yellow-400 mb-3">🎓 Day 60: GRADUATION! مبارک ہو!</h3><div class="space-y-4 text-sm"><div class="card p-3 border border-yellow-500" style="background:rgba(255,200,0,0.05)"><strong class="text-yellow-400">🏆 آپ نے 60 روزہ پروگرام مکمل کر لیا!</strong><p class="urdu text-slate-300 mt-2">آپ نے فاریکس کی بنیادی اور ایڈوانس تکنیکیں سیکھ لی ہیں۔ یاد رکھیں - سیکھنا کبھی ختم نہیں ہوتا!<br><br><strong>آگے کا راستہ:</strong></p><ul class="text-slate-300 mt-2 space-y-1 urdu"><li>✅ Demo پر 3 ماہ مزید practice کریں</li><li>✅ چھوٹے real account سے شروع کریں</li><li>✅ Prop Firm challenge لیں</li><li>✅ Community join کریں</li></ul></div></div>`,studyLinks:[{title:"FTMO - Prop Trading",url:"https://www.ftmo.com"},{title:"ICT Mentorship",url:"https://www.youtube.com/@InnerCircleTrader"}]}
+];
+
+// Quiz questions for each day (15 questions)
+function getQuizForDay(day) {
+  const dayData = days60[day-1];
+  const phase = dayData.phase;
+  const topic = dayData.topic;
+  
+  const basicQ = [
+    {q:"فاریکس مارکیٹ روزانہ کتنے ٹریلین ڈالر کا کاروبار کرتی ہے؟", a:"6.6 trillion", type:"text"},
+    {q:"EUR/USD میں Base Currency کون سی ہے؟", a:"EUR (Euro)", type:"text"},
+    {q:"Pip کیا ہے؟", a:"سب سے چھوٹی قیمت کی تبدیلی", type:"text"},
+    {q:"London Session پاکستانی وقت کے مطابق کب شروع ہوتی ہے؟", a:"1:00 PM PKT", type:"text"},
+    {q:"Bullish Engulfing کینڈل کا مطلب کیا ہے؟", a:"تیزی کا سگنل - قیمت اوپر جائے گی", type:"text"},
+    {q:"Support Level کیا ہوتا ہے؟", a:"وہ قیمت جہاں خریداری بڑھتی ہے", type:"text"},
+    {q:"RSI 30 سے نیچے ہو تو کیا کرنا چاہیے؟", a:"خریداری پر غور کریں (Oversold)", type:"text"},
+    {q:"Golden Ratio Fibonacci Level کیا ہے؟", a:"61.8%", type:"text"},
+    {q:"Risk Management میں 1% Rule کا مطلب؟", a:"ہر ٹریڈ میں صرف 1% account خطرے میں ڈالیں", type:"text"},
+    {q:"Head and Shoulders Pattern کس چیز کا اشارہ ہے؟", a:"Trend Reversal - رجحان بدلنے کا اشارہ", type:"text"},
+    {q:"FOMO کا پورا نام کیا ہے؟", a:"Fear of Missing Out", type:"text"},
+    {q:"Bollinger Bands Squeeze کا مطلب کیا ہے؟", a:"بڑی price move آنے والی ہے", type:"text"},
+    {q:"NFP کا پورا نام کیا ہے؟", a:"Non-Farm Payrolls", type:"text"},
+    {q:"Uptrend میں کیا ہوتا ہے؟", a:"Higher Highs اور Higher Lows", type:"text"},
+    {q:"Stop Loss کیا ہے؟", a:"نقصان کی حد - ٹریڈ خود بخود بند ہو جائے", type:"text"}
+  ];
+  
+  const smcQ = [
+    {q:"SMC کا پورا نام کیا ہے؟", a:"Smart Money Concepts", type:"text"},
+    {q:"Bullish Order Block کیا ہے؟", a:"آخری bearish candle جس کے بعد مضبوط bullish move آئی", type:"text"},
+    {q:"Buy-Side Liquidity (BSL) کہاں ہوتی ہے؟", a:"Swing Highs کے اوپر", type:"text"},
+    {q:"BOS کا پورا نام کیا ہے؟", a:"Break of Structure", type:"text"},
+    {q:"CHoCH کا پورا نام کیا ہے؟", a:"Change of Character", type:"text"},
+    {q:"FVG کا پورا نام کیا ہے؟", a:"Fair Value Gap", type:"text"},
+    {q:"Premium Zone کہاں ہوتا ہے؟", a:"قیمت کے 50% سے اوپر - مہنگا علاقہ", type:"text"},
+    {q:"London Kill Zone پاکستانی وقت میں؟", a:"1:00 PM - 3:00 PM PKT", type:"text"},
+    {q:"Stop Hunt کیا ہوتا ہے؟", a:"Smart Money retail traders کے stop-loss target کرتی ہے", type:"text"},
+    {q:"Discount Zone میں کیا کرنا چاہیے؟", a:"BUY کریں - سستا علاقہ", type:"text"},
+    {q:"Market Maker Algorithm کا pattern کیا ہے؟", a:"Consolidation → Manipulation → Distribution", type:"text"},
+    {q:"Confluence کیا ہے؟", a:"ایک جگہ پر کئی سگنل ملنا", type:"text"},
+    {q:"Demand Zone کہاں ہوتی ہے؟", a:"جہاں بہت زیادہ خریداری ہو", type:"text"},
+    {q:"Bearish Order Block کیا ہے؟", a:"آخری bullish candle جس کے بعد مضبوط bearish move آئی", type:"text"},
+    {q:"FTMO کیا ہے؟", a:"Prop Trading Firm جو funded account دیتی ہے", type:"text"}
+  ];
+  
+  return phase === 1 ? basicQ : smcQ;
+}
+
+// ============================================================
+// NEWS DATA
+// ============================================================
+const forexNewsData = [
+  {id:1,title:"EUR/USD Breaks Key Resistance at 1.0850",titleUrdu:"EUR/USD نے 1.0850 کی اہم مزاحمت توڑ دی",body:"The Euro strengthened against the Dollar as ECB signals potential rate pause. Analysts see further upside to 1.0920.",bodyUrdu:"یورو نے ڈالر کے مقابلے میں مضبوطی دکھائی جب ECB نے ممکنہ ریٹ pause کا اشارہ دیا۔ تجزیہ کار 1.0920 تک مزید اضافے کا امکان دیکھ رہے ہیں۔",category:"forex",impact:"high",time:"2 hours ago",breaking:true,source:"Reuters"},
+  {id:2,title:"USD/PKR Stabilizes at 278.50",titleUrdu:"USD/PKR 278.50 پر مستحکم",body:"Pakistan Rupee shows resilience as SBP maintains monetary policy stance. IMF program continuation supports currency.",bodyUrdu:"پاکستانی روپیہ مضبوطی دکھا رہا ہے۔ IMF پروگرام جاری رہنے سے کرنسی کو سہارا ملا ہے۔",category:"pkr",impact:"high",time:"1 hour ago",breaking:false,source:"Dawn"},
+  {id:3,title:"Gold Rally Continues - $2415/oz",titleUrdu:"سونے کی ریلی جاری - $2415",body:"Gold hits new highs driven by safe-haven demand and USD weakness. Target seen at $2450.",bodyUrdu:"محفوظ پناہ کی طلب اور ڈالر کی کمزوری سے سونا نئی بلندیوں پر۔ ہدف $2450 دیکھا جا رہا ہے۔",category:"gold",impact:"medium",time:"3 hours ago",breaking:false,source:"Bloomberg"},
+  {id:4,title:"FOMC Meeting - Rate Decision Today",titleUrdu:"FOMC میٹنگ - آج ریٹ کا فیصلہ",body:"Federal Reserve expected to hold rates steady. Market watches for future guidance on rate cuts.",bodyUrdu:"فیڈرل ریزرو کے ریٹ مستحکم رکھنے کی توقع ہے۔ مارکیٹ مستقبل میں ریٹ کٹوتی کی رہنمائی کا انتظار کر رہی ہے۔",category:"forex",impact:"high",time:"30 min ago",breaking:true,source:"FedReserve"},
+  {id:5,title:"GBP/USD Tests 1.2750 Support",titleUrdu:"GBP/USD نے 1.2750 سپورٹ آزمائی",body:"British Pound under pressure ahead of UK CPI data. Key support at 1.2700 zone.",bodyUrdu:"برطانوی پاؤنڈ UK CPI ڈیٹا سے پہلے دباؤ میں ہے۔ 1.2700 پر اہم سپورٹ ہے۔",category:"forex",impact:"medium",time:"4 hours ago",breaking:false,source:"FXStreet"},
+  {id:6,title:"Oil Prices Drop on Supply Concerns",titleUrdu:"تیل کی قیمتیں سپلائی خدشات پر گریں",body:"Crude oil falls 1.5% as US inventory data shows unexpected build. Brent at $82.30.",bodyUrdu:"امریکی انوینٹری ڈیٹا میں غیر متوقع اضافے کے بعد خام تیل 1.5% گرا۔ برینٹ $82.30 پر۔",category:"gold",impact:"medium",time:"5 hours ago",breaking:false,source:"Reuters"},
+  {id:7,title:"Pakistan SBP Holds Rate at 22%",titleUrdu:"پاکستان SBP نے ریٹ 22% پر برقرار رکھا",body:"State Bank of Pakistan maintains benchmark rate citing inflation concerns. PKR stable.",bodyUrdu:"پاکستان سٹیٹ بینک نے افراط زر کے خدشات کے باعث بینچ مارک ریٹ برقرار رکھا۔ PKR مستحکم ہے۔",category:"pkr",impact:"high",time:"6 hours ago",breaking:false,source:"Geo"},
+  {id:8,title:"USD/JPY Eyes 155 Level",titleUrdu:"USD/JPY کی نظر 155 کی سطح پر",body:"Japanese Yen weakens as BOJ maintains ultra-loose monetary policy. Intervention risk rises above 155.",bodyUrdu:"جاپانی ین کمزور ہوا جب BOJ نے انتہائی نرم مالیاتی پالیسی برقرار رکھی۔ 155 سے اوپر مداخلت کا خطرہ بڑھا۔",category:"forex",impact:"high",time:"7 hours ago",breaking:false,source:"Bloomberg"}
+];
+
+const irrNewsData = [
+  {title:"Iranian Rial Hits Record Low Against Dollar",titleUrdu:"ایرانی ریال ڈالر کے مقابلے میں تاریخی کم ترین سطح پر",body:"The Iranian Rial continued its decline amid ongoing sanctions. Street rate now at 520,000 IRR/USD.",bodyUrdu:"ایرانی ریال جاری پابندیوں کے درمیان گراوٹ جاری ہے۔ سڑک کی شرح اب 520,000 IRR/USD ہے۔",date:"Today",impact:"high"},
+  {title:"Iran Nuclear Deal Talks Stalled",titleUrdu:"ایران جوہری معاہدے کی بات چیت رک گئی",body:"Diplomatic efforts to revive the nuclear deal have stalled, keeping pressure on IRR.",bodyUrdu:"جوہری معاہدے کو بحال کرنے کی سفارتی کوششیں رک گئی ہیں، IRR پر دباؤ برقرار ہے۔",date:"Yesterday",impact:"high"},
+  {title:"Iran-Pakistan Border Trade Continues",titleUrdu:"ایران-پاکستان سرحدی تجارت جاری",body:"Despite sanctions, border trade between Iran and Pakistan continues with barter system.",bodyUrdu:"پابندیوں کے باوجود ایران اور پاکستان کے درمیان بارٹر سسٹم سے سرحدی تجارت جاری ہے۔",date:"2 days ago",impact:"medium"},
+  {title:"IRR to USD Spread Widens to 12x",titleUrdu:"IRR/USD کا فرق 12 گنا بڑھا",body:"The gap between official and black market IRR rates widens to over 12 times.",bodyUrdu:"سرکاری اور کالے بازار کی IRR شرح میں فرق 12 گنا سے زیادہ ہو گیا۔",date:"3 days ago",impact:"high"}
+];
+
+// Resources Data
+const resourcesData = [
+  {title:"ICT Inner Circle Trader",url:"https://www.youtube.com/@InnerCircleTrader",desc:"Best SMC & ICT YouTube Channel - FREE",descUrdu:"SMC اور ICT کا بہترین YouTube چینل - مفت",lang:"english",type:"youtube",icon:"🎥"},
+  {title:"BabyPips - School of Pipsology",url:"https://www.babypips.com/learn/forex",desc:"Complete Forex course from basics",descUrdu:"بنیادوں سے مکمل فاریکس کورس",lang:"english",type:"course",icon:"🍼"},
+  {title:"Forex With Naveen - Urdu",url:"https://www.youtube.com/results?search_query=forex+trading+urdu+pakistan",desc:"Urdu Forex Trading Videos",descUrdu:"اردو میں فاریکس ٹریڈنگ ویڈیوز",lang:"urdu",type:"youtube",icon:"🎥"},
+  {title:"Trading Concepts - Urdu",url:"https://www.youtube.com/results?search_query=smc+urdu+pakistan+forex",desc:"SMC Concepts in Urdu",descUrdu:"SMC تصورات اردو میں",lang:"urdu",type:"youtube",icon:"🎥"},
+  {title:"Investopedia Forex Guide",url:"https://www.investopedia.com/forex-trading-4427796",desc:"Complete Forex Trading Education",descUrdu:"مکمل فاریکس ٹریڈنگ تعلیم",lang:"english",type:"course",icon:"📚"},
+  {title:"Forex Factory - Forum",url:"https://www.forexfactory.com/forum",desc:"World's Largest Trading Forum",descUrdu:"دنیا کا سب سے بڑا ٹریڈنگ فورم",lang:"english",type:"forum",icon:"🏭"},
+  {title:"SMC Free PDF Notes",url:"https://drive.google.com/drive/folders/1t4oIFp_rioM-2MXLKtRn_pNDCZtMbh5p",desc:"Download SMC Study Notes PDF",descUrdu:"SMC نوٹس PDF ڈاؤن لوڈ کریں",lang:"english",type:"pdf",icon:"📄"},
+  {title:"Forex PDF Urdu Notes",url:"https://www.forexfactorynotes.com",desc:"Forex Study Material Urdu PDF",descUrdu:"فاریکس سٹڈی میٹریل اردو PDF",lang:"urdu",type:"pdf",icon:"📄"},
+  {title:"TradingView Tutorial",url:"https://www.tradingview.com/blog/en/education/",desc:"TradingView Charts & Analysis",descUrdu:"TradingView چارٹس اور تجزیہ",lang:"english",type:"course",icon:"📊"},
+  {title:"FTMO - Prop Trading Guide",url:"https://www.ftmo.com/en/trading-rules/",desc:"Learn Prop Trading Rules",descUrdu:"پروپ ٹریڈنگ اصول سیکھیں",lang:"english",type:"course",icon:"💰"},
+  {title:"Urdu Forex Masterclass",url:"https://www.youtube.com/results?search_query=forex+masterclass+urdu",desc:"Complete Urdu Forex Course",descUrdu:"مکمل اردو فاریکس کورس",lang:"urdu",type:"youtube",icon:"🎥"},
+  {title:"Pakistan Forex Community",url:"https://www.facebook.com/groups/forextradersPakistan",desc:"Join Pakistani Traders Community",descUrdu:"پاکستانی ٹریڈرز کمیونٹی میں شامل ہوں",lang:"urdu",type:"community",icon:"👥"}
+];
+
+// Forex Glossary
+const glossary = {
+  "Pip": "پِپ - سب سے چھوٹی تبدیلی",
+  "Spread": "اسپریڈ - خریداری فروخت کا فرق",
+  "Lot": "لاٹ - ٹریڈ کی مقدار",
+  "Leverage": "لیوریج - قرضے کی قوت",
+  "Margin": "مارجن - ضمانت رقم",
+  "Stop Loss": "اسٹاپ لاس - نقصان کی حد",
+  "Take Profit": "ٹیک پرافٹ - منافع کا ہدف",
+  "Order Block": "آرڈر بلاک - اداری ٹریڈ کی جگہ",
+  "Liquidity": "لیکویڈیٹی - بازار میں نقدی",
+  "BOS": "ڈھانچہ ٹوٹنا",
+  "FVG": "منصفانہ قیمت کا خلا",
+  "SMC": "سمارٹ منی تصورات"
+};
+
+// AI Knowledge Base
+const aiKnowledge = {
+  "smc": "SMC (Smart Money Concepts) بڑے اداروں اور بینکوں کے ٹریڈنگ طریقے ہیں۔ اس میں Order Blocks، Liquidity، FVG اور Market Structure شامل ہیں۔ ICT (Inner Circle Trader) نے یہ تصورات مشہور کیے۔",
+  "order block": "Order Block وہ جگہ ہے جہاں بڑے ادارے orders لگاتے ہیں۔ Bullish OB: آخری bearish candle جس کے بعد strong move آئی۔ Bearish OB: آخری bullish candle جس کے بعد strong decline آئی۔",
+  "risk": "رسک مینجمنٹ: ہر ٹریڈ میں صرف 1-2% خطرہ۔ Stop Loss لازمی۔ 1:2 یا 1:3 Risk/Reward Ratio۔ جذباتی فیصلے نہ کریں۔",
+  "liquidity": "Liquidity وہ جگہ ہے جہاں Stop Orders جمع ہوتی ہیں۔ BSL: Swing Highs کے اوپر۔ SSL: Swing Lows کے نیچے۔ Smart Money یہاں آ کر orders fill کرتی ہے۔",
+  "eurusd": "EUR/USD آج 1.0847 پر ہے۔ اہم سپورٹ: 1.0800۔ اہم مزاحمت: 1.0900۔ FOMC کے بعد direction واضح ہوگی۔ احتیاط سے ٹریڈ کریں!",
+  "best time": "پاکستان کے لیے بہترین ٹریڈنگ وقت: London Open (1:00 PM - 3:00 PM PKT) اور NY Open (6:00 PM - 9:00 PM PKT)۔ یہ Kill Zones ہیں جہاں Smart Money active ہوتی ہے۔",
+  "irr": "ایرانی ریال (IRR) ابھی بہت غیر مستحکم ہے۔ سرکاری شرح: 42,000 IRR/USD۔ کالا بازار: 520,000 IRR/USD۔ IRR خریدنا بہت خطرناک ہے - صرف expert ٹریڈرز ہی کریں!",
+  "default": "آپ کا سوال سمجھ آیا! یہ ایک اچھا سوال ہے۔ فاریکس ٹریڈنگ میں سب سے اہم باتیں: Risk Management، Patience، اور سیکھتے رہنا۔ کوئی مخصوص topic جاننا ہو تو بتائیں - SMC، Order Blocks، Risk Management، یا کوئی اور چیز!"
+};
+
+// ============================================================
+// INITIALIZATION
+// ============================================================
+window.onload = function() {
+  initApp();
+};
+
+function initApp() {
+  initZoomDock();
+  updateClock();
+  setInterval(updateClock, 1000);
+  
+  // Check for updates on load
+  checkForUpdates();
+  renderDayGrid();
+  updateProgress();
+  renderDashboard();
+  initMentorPanel();
+  renderNews();
+  renderResources();
+  renderGlossary();
+  renderIrrSection();
+  renderSignals();
+  renderEconCalendar();
+  renderQuickStats();
+  startAutoNewsUpdate();
+  initProgressChart();
+  loadProfile();
+}
+
+function updateClock() {
+  const now = new Date();
+  document.getElementById('liveTime').textContent = now.toLocaleTimeString('ur-PK', {timeZone:'Asia/Karachi'}) + ' PKT';
+}
+
+// ============================================================
+// VERSION UPDATE SYSTEM (10-Day Check)
+// ============================================================
+function checkForUpdates() {
+  const now = Date.now();
+  const lastCheck = versionState.lastUpdateCheck || 0;
+  const daysSinceCheck = (now - lastCheck) / (1000 * 60 * 60 * 24);
+  
+  if (daysSinceCheck >= UPDATE_CHECK_DAYS) {
+    // Time to check for updates
+    versionState.lastUpdateCheck = now;
+    localStorage.setItem('versionState', JSON.stringify(versionState));
+    
+    // Show update notification (simulated - in production, this would fetch from server)
+    showUpdateNotification();
+  }
+  
+  // Also show version info in settings
+  updateVersionDisplay();
+}
+
+function showUpdateNotification() {
+  const updates = [
+    { version: '2.1.0', date: '2026-04-16', changes: ['New Mentor Broadcast Studio', 'Improved WhatsApp Direct Links', 'Enhanced Zoom Controls'] },
+    { version: '2.0.0', date: '2026-04-06', changes: ['Complete 60-Day Curriculum', 'Live News System', 'Iranian Currency Section'] },
+    { version: '1.5.0', date: '2026-03-25', changes: ['Voice Commands', 'Multi-language Translator', 'Quiz System'] }
+  ];
+  
+  const latest = updates[0];
+  const current = versionState.lastNotifiedVersion || APP_VERSION;
+  
+  if (current !== latest.version) {
+    // Create update notification
+    const notif = document.createElement('div');
+    notif.id = 'updateNotification';
+    notif.className = 'fixed top-20 right-4 z-50 card p-4 glow-blue max-w-sm';
+    notif.innerHTML = `
+      <div class="flex items-center gap-2 mb-2">
+        <span class="text-xl">🚀</span>
+        <span class="font-bold text-blue-400">New Version Available!</span>
+      </div>
+      <div class="text-sm text-slate-300 mb-3">
+        <strong>v${latest.version}</strong> - ${latest.date}<br>
+        <span class="text-xs text-slate-400">${latest.changes.slice(0,2).join(', ')}...</span>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="dismissUpdate()" class="text-xs px-3 py-1 border border-slate-600 rounded hover:bg-slate-700">Later</button>
+        <button onclick="viewUpdateDetails()" class="text-xs px-3 py-1 btn-green">View Details</button>
+      </div>
+    `;
+    document.body.appendChild(notif);
+    
+    versionState.lastNotifiedVersion = latest.version;
+    localStorage.setItem('versionState', JSON.stringify(versionState));
+  }
+}
+
+function dismissUpdate() {
+  const notif = document.getElementById('updateNotification');
+  if (notif) notif.remove();
+}
+
+function viewUpdateDetails() {
+  const updates = [
+    { version: '2.1.0', date: '2026-04-16', changes: ['New Mentor Broadcast Studio for student guidance', 'WhatsApp Direct Links (no popups)', 'Enhanced Zoom Dock with 2x/3x presets', 'Auto-update system every 10 days'] },
+    { version: '2.0.0', date: '2026-04-06', changes: ['Complete 60-Day Forex Curriculum', 'Live News with Auto-Update', 'Iranian Currency (IRR) Section'] },
+    { version: '1.5.0', date: '2026-03-25', changes: ['Voice Commands (Web Speech API)', 'Multi-language Translator (Urdu/Punjabi/Sindhi)', 'Interactive Quiz System'] }
+  ];
+  
+  alert('🔄 UPDATE HISTORY\n\n' + updates.map(u => `v${u.version} (${u.date})\n• ${u.changes.join('\n• ')}`).join('\n\n'));
+}
+
+function updateVersionDisplay() {
+  const el = document.getElementById('appVersionDisplay');
+  if (el) el.textContent = `v${APP_VERSION}`;
+}
+
+// ============================================================
+// POWER FEATURES
+// ============================================================
+let focusModeEnabled = false;
+
+function toggleFocusMode() {
+  focusModeEnabled = !focusModeEnabled;
+  const sidebar = document.getElementById('sidebar');
+  const ticker = document.querySelector('.news-ticker');
+  const topNav = document.querySelector('nav');
+  
+  if (focusModeEnabled) {
+    if (sidebar) sidebar.style.display = 'none';
+    if (ticker) ticker.style.display = 'none';
+    if (topNav) topNav.style.opacity = '0.3';
+    document.body.style.background = '#050810';
+    alert('🎯 Focus Mode ON - Press Alt+F to exit');
+  } else {
+    if (sidebar) sidebar.style.display = '';
+    if (ticker) ticker.style.display = '';
+    if (topNav) topNav.style.opacity = '1';
+    document.body.style.background = '';
+  }
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(err => {
+      alert('Fullscreen not supported');
+    });
+  } else {
+    document.exitFullscreen();
+  }
+}
+
+function exportBackup() {
+  const data = {
+    version: APP_VERSION,
+    exportDate: new Date().toISOString(),
+    currentDay,
+    completedDays,
+    mentorStudents: JSON.parse(localStorage.getItem('mentorStudents') || '[]'),
+    quizScores: JSON.parse(localStorage.getItem('quizScores') || '{}'),
+    traderName: localStorage.getItem('traderName') || '',
+    versionState
+  };
+  
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `forex-mastery-backup-${new Date().toISOString().split('T')[0]}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  alert('✅ Backup exported successfully!');
+}
+
+function importBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.currentDay) currentDay = data.currentDay;
+      if (data.completedDays) completedDays = data.completedDays;
+      if (data.mentorStudents) localStorage.setItem('mentorStudents', JSON.stringify(data.mentorStudents));
+      if (data.quizScores) localStorage.setItem('quizScores', JSON.stringify(data.quizScores));
+      if (data.traderName) localStorage.setItem('traderName', data.traderName);
+      
+      localStorage.setItem('currentDay', currentDay);
+      localStorage.setItem('completedDays', JSON.stringify(completedDays));
+      
+      updateProgress();
+      renderDashboard();
+      renderDayGrid();
+      alert('✅ Data imported successfully!');
+    } catch (err) {
+      alert('❌ Invalid backup file!');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function showShortcuts() {
+  alert(`⌨️ KEYBOARD SHORTCUTS
+
+• Ctrl+K - Open Command Palette
+• Alt+F - Toggle Focus Mode
+• Alt+N - Go to News
+• Alt+T - Go to Toolbox
+• Alt+E - Export Data
+• Alt+I - Import Data
+• ? - Show this help
+• F11 - Fullscreen
+
+Voice Commands:
+• "Go to Day X" - Navigate to day
+• "Open News" - Show news section
+• "IRR buy/sell" - Iranian currency info
+• "Translate [text]" - Translate text`);
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const sec = document.getElementById('sec-' + name);
+  if (sec) {
+    sec.classList.add('active');
+    currentActiveSection = name;
+    if (name === 'news') renderNews();
+    if (name === 'iranian') renderIrrSection();
+    if (name === 'resources') renderResources();
+    if (name === 'curriculum') renderDayGrid();
+  }
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function renderDashboard() {
+  const day = days60[currentDay - 1];
+  if (!day) return;
+  document.getElementById('currentDayDisplay').textContent = currentDay;
+  document.getElementById('todayDayNum').textContent = currentDay;
+  document.getElementById('todayLessonTitle').textContent = day.title;
+  document.getElementById('todayLessonUrdu').textContent = day.urdu;
+  // Simulate live rates
+  simulateLiveRates();
+  mentorUpdateDayTag();
+}
+
+function simulateLiveRates() {
+  let eurusd = 1.0847 + (Math.random() - 0.5) * 0.001;
+  let usdpkr = 278.45 + (Math.random() - 0.5) * 0.5;
+  document.getElementById('eurusdRate').textContent = eurusd.toFixed(4);
+  document.getElementById('usdpkrRate').textContent = usdpkr.toFixed(2);
+}
+setInterval(simulateLiveRates, 5000);
+
+function renderSignals() {
+  const signals = [
+    {pair:"EUR/USD",dir:"BUY",price:"1.0847",sl:"1.0820",tp:"1.0920",conf:"78%"},
+    {pair:"GBP/USD",dir:"SELL",price:"1.2748",sl:"1.2800",tp:"1.2680",conf:"65%"},
+    {pair:"XAUUSD",dir:"BUY",price:"2415",sl:"2400",tp:"2450",conf:"82%"},
+  ];
+  const cont = document.getElementById('signalCards');
+  if (!cont) return;
+  cont.innerHTML = signals.map(s => `
+    <div class="signal-card ${s.dir==='BUY'?'buy-signal':'sell-signal'} text-xs">
+      <div class="flex justify-between"><strong>${s.pair}</strong><span class="${s.dir==='BUY'?'text-green-400':'text-red-400'} font-black">${s.dir}</span></div>
+      <div class="text-slate-400">Entry: ${s.price} | SL: ${s.sl} | TP: ${s.tp} | Conf: ${s.conf}</div>
+    </div>`).join('');
+}
+
+function renderEconCalendar() {
+  const events = [
+    {time:"18:00 PKT",event:"FOMC Rate Decision",impact:"🔴",curr:"USD"},
+    {time:"20:30 PKT",event:"US CPI Data",impact:"🔴",curr:"USD"},
+    {time:"14:30 PKT",event:"UK CPI",impact:"🟡",curr:"GBP"},
+    {time:"Tomorrow",event:"NFP Report",impact:"🔴",curr:"USD"},
+  ];
+  const cont = document.getElementById('econCalendar');
+  if (!cont) return;
+  cont.innerHTML = events.map(e => `
+    <div class="flex items-center gap-2 text-xs p-1 border-b border-slate-800">
+      <span class="text-slate-500 w-20">${e.time}</span>
+      <span>${e.impact}</span>
+      <span class="text-slate-300">${e.event}</span>
+      <span class="text-xs text-slate-500">${e.curr}</span>
+    </div>`).join('');
+}
+
+function renderQuickStats() {
+  const stats = [
+    {label:"EUR/USD",val:"1.0847",color:"text-green-400"},
+    {label:"GBP/USD",val:"1.2748",color:"text-green-400"},
+    {label:"Gold",val:"$2415",color:"text-yellow-400"},
+    {label:"USD/PKR",val:"278.45",color:"text-red-400"},
+    {label:"IRR/USD",val:"520K",color:"text-orange-400"},
+  ];
+  const cont = document.getElementById('quickStats');
+  if (!cont) return;
+  cont.innerHTML = stats.map(s => `<div class="flex justify-between"><span class="text-slate-500">${s.label}</span><span class="${s.color} font-semibold">${s.val}</span></div>`).join('');
+}
+
+// ============================================================
+// CURRICULUM
+// ============================================================
+function renderDayGrid() {
+  const grid = document.getElementById('dayGrid');
+  if (!grid) return;
+  grid.innerHTML = days60.map(d => `
+    <div class="day-card card p-2 rounded-lg text-center ${completedDays.includes(d.day)?'completed':''} ${d.day===currentDay?'current':''}"
+         onclick="openDayModal(${d.day})">
+      <div class="text-xs font-black ${d.phase===1?'text-green-400':'text-blue-400'}">D${d.day}</div>
+      <div class="text-xs text-slate-400 leading-tight mt-1 hidden md:block">${d.title.substring(0,20)}...</div>
+      ${completedDays.includes(d.day)?'<div class="text-green-400 text-xs">✅</div>':''}
+      ${d.day===currentDay?'<div class="text-blue-400 text-xs">●</div>':''}
+    </div>`).join('');
+}
+
+function filterDays(type) {
+  document.querySelectorAll('[id^="filter"]').forEach(b => b.classList.remove('active'));
+  const grid = document.getElementById('dayGrid');
+  if (!grid) return;
+  let filtered = days60;
+  if (type === 'basic') { filtered = days60.filter(d => d.day <= 30); document.getElementById('filterBasic').classList.add('active'); }
+  else if (type === 'advanced') { filtered = days60.filter(d => d.day > 30); document.getElementById('filterAdv').classList.add('active'); }
+  else { document.getElementById('filterAll').classList.add('active'); }
+  grid.innerHTML = filtered.map(d => `
+    <div class="day-card card p-2 rounded-lg text-center ${completedDays.includes(d.day)?'completed':''} ${d.day===currentDay?'current':''}"
+         onclick="openDayModal(${d.day})">
+      <div class="text-xs font-black ${d.phase===1?'text-green-400':'text-blue-400'}">D${d.day}</div>
+      <div class="text-xs text-slate-400 leading-tight mt-1 hidden md:block">${d.title.substring(0,18)}...</div>
+      ${completedDays.includes(d.day)?'<div class="text-green-400 text-xs">✅</div>':''}
+    </div>`).join('');
+}
+
+// ============================================================
+// DAY MODAL
+// ============================================================
+function openDayModal(dayNum) {
+  currentModalDay = dayNum;
+  currentTabId = 'lesson';
+  const day = days60[dayNum - 1];
+  if (!day) return;
+  document.getElementById('modalDayTitle').textContent = `Day ${dayNum}: ${day.title}`;
+  document.getElementById('modalDayPhase').textContent = `Phase ${day.phase}: ${day.phase===1?'Basics - بنیادی':'Advanced SMC - ایڈوانس SMC'} | ${day.urdu}`;
+  // Load lesson
+  document.getElementById('lessonContent').innerHTML = `
+    ${day.content}
+    ${day.studyLinks && day.studyLinks.length ? `<div class="card p-3 mt-4"><strong class="text-green-400 text-sm">📚 Study Resources | مطالعاتی وسائل</strong><div class="mt-2 space-y-2">${day.studyLinks.map(l=>`<a href="${l.url}" target="_blank" class="flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300"><span>🔗</span>${l.title}</a>`).join('')}</div></div>`:''}`; 
+  // Load study material
+  document.getElementById('studyContent').innerHTML = `
+    <div class="space-y-4">
+      <div class="card p-4">
+        <h3 class="font-bold text-green-400 mb-2">📄 Day ${dayNum} Study Material</h3>
+        <p class="text-sm text-slate-400 urdu mb-3">آج کا مطالعاتی مواد - انگریزی اور اردو میں</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="card p-3 hover:border-green-500 cursor-pointer transition" onclick="downloadStudyPDF(${dayNum},'english')">
+            <div class="text-2xl mb-1">📄</div>
+            <div class="text-sm font-bold text-white">English PDF</div>
+            <div class="text-xs text-slate-400">Day ${dayNum} - English Study Notes</div>
+            <button class="btn-green text-xs mt-2 px-3 py-1">📥 Download PDF</button>
+          </div>
+          <div class="card p-3 hover:border-green-500 cursor-pointer transition" onclick="downloadStudyPDF(${dayNum},'urdu')">
+            <div class="text-2xl mb-1">📄</div>
+            <div class="text-sm font-bold text-white urdu">اردو PDF</div>
+            <div class="text-xs text-slate-400 urdu">دن ${dayNum} - اردو سٹڈی نوٹس</div>
+            <button class="btn-green text-xs mt-2 px-3 py-1">📥 اردو میں ڈاؤن لوڈ</button>
+          </div>
+        </div>
+      </div>
+      <div class="card p-4">
+        <h3 class="font-bold text-blue-400 mb-2">🎥 Video Resources</h3>
+        <div class="space-y-2">
+          <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(day.title+' forex')}" target="_blank" class="flex items-center gap-2 p-2 card hover:border-green-500 transition text-sm">🎥 ${day.title} - English Video</a>
+          <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(day.title+' forex urdu')}" target="_blank" class="flex items-center gap-2 p-2 card hover:border-green-500 transition text-sm urdu">🎥 ${day.urdu} - اردو ویڈیو</a>
+        </div>
+      </div>
+    </div>`;
+  // Load quiz
+  renderDayQuiz(dayNum);
+  // Load notes
+  const savedNotes = localStorage.getItem('notes_' + dayNum) || '';
+  document.getElementById('userNotes').value = savedNotes;
+  // Show modal
+  switchTab('lesson');
+  document.getElementById('dayModal').classList.add('show');
+}
+
+function renderDayQuiz(dayNum) {
+  const questions = getQuizForDay(dayNum);
+  const savedScore = userQuizScores[dayNum];
+  const cont = document.getElementById('quizContent');
+  cont.innerHTML = `
+    <div class="mb-4 flex items-center justify-between">
+      <div><h3 class="font-bold text-white">Day ${dayNum} Quiz - 15 Analytical Questions</h3>
+      <p class="text-xs text-slate-400 urdu">دن ${dayNum} کا امتحان - 15 تجزیاتی سوالات</p></div>
+      ${savedScore !== undefined ? `<div class="text-sm font-bold text-green-400">Last Score: ${savedScore}/15</div>` : ''}
+    </div>
+    <div class="space-y-4" id="quizQuestions">
+      ${questions.map((q, i) => `
+        <div class="card p-3">
+          <div class="text-sm font-semibold text-white mb-2"><span class="text-green-400">Q${i+1}.</span> ${q.q}</div>
+          <textarea id="qa_${i}" rows="2" placeholder="آپ کا جواب یہاں لکھیں... / Your answer here..." class="text-sm"></textarea>
+        </div>`).join('')}
+    </div>
+    <div class="mt-4 flex gap-3">
+      <button onclick="submitQuiz(${dayNum})" class="btn-green">✅ Submit Quiz | جمع کرائیں</button>
+      <button onclick="showAnswers(${dayNum})" class="btn-blue">👁️ Show Answers</button>
+    </div>
+    <div id="quizResult" class="mt-4 hidden"></div>`;
+}
+
+function submitQuiz(dayNum) {
+  const questions = getQuizForDay(dayNum);
+  let score = 0;
+  questions.forEach((q, i) => {
+    const ans = (document.getElementById('qa_' + i) || {}).value || '';
+    if (ans.trim().length > 10) score++;
+  });
+  userQuizScores[dayNum] = score;
+  localStorage.setItem('quizScores', JSON.stringify(userQuizScores));
+  const res = document.getElementById('quizResult');
+  res.className = 'mt-4 card p-4';
+  res.innerHTML = `
+    <div class="text-center">
+      <div class="text-3xl mb-2">${score >= 12 ? '🏆' : score >= 8 ? '⭐' : '📚'}</div>
+      <div class="text-xl font-black ${score >= 12 ? 'text-green-400' : score >= 8 ? 'text-yellow-400' : 'text-red-400'}">${score}/15</div>
+      <div class="text-sm text-slate-400 urdu mt-1">${score >= 12 ? 'بہترین! آپ نے بہت اچھا کیا!' : score >= 8 ? 'اچھا! مزید مشق کریں!' : 'سبق دوبارہ پڑھیں!'}</div>
+      <div class="progress-bar mt-3"><div class="progress-fill" style="width:${(score/15)*100}%"></div></div>
+    </div>`;
+}
+
+function showAnswers(dayNum) {
+  const questions = getQuizForDay(dayNum);
+  const res = document.getElementById('quizResult');
+  res.className = 'mt-4 space-y-2';
+  res.innerHTML = `<div class="text-sm font-bold text-green-400 mb-2">✅ Correct Answers | درست جوابات:</div>` +
+    questions.map((q,i) => `<div class="card p-2 text-xs"><span class="text-slate-400">Q${i+1}:</span> <span class="text-green-400">${q.a}</span></div>`).join('');
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const cont = document.getElementById('tab' + tabName.charAt(0).toUpperCase() + tabName.slice(1));
+  if (cont) { cont.classList.remove('hidden'); cont.classList.add('active'); }
+  const btn = document.getElementById('tab' + tabName.charAt(0).toUpperCase() + tabName.slice(1));
+  if (btn) btn.classList.add('active');
+  currentTabId = tabName;
+}
+
+function closeModal() {
+  document.getElementById('dayModal').classList.remove('show');
+}
+
+function markDayComplete() {
+  if (!completedDays.includes(currentModalDay)) {
+    completedDays.push(currentModalDay);
+    localStorage.setItem('completedDays', JSON.stringify(completedDays));
+    if (currentModalDay === currentDay && currentDay < 60) {
+      currentDay++;
+      localStorage.setItem('currentDay', currentDay);
+    }
+    updateProgress();
+    renderDashboard();
+    renderDayGrid();
+    alert('✅ مبارک ہو! Day ' + currentModalDay + ' مکمل ہوا!');
+  }
+}
+
+function updateProgress() {
+  const pct = Math.round((completedDays.length / 60) * 100);
+  const bar = document.getElementById('progressBar');
+  const pctEl = document.getElementById('progressPct');
+  const daysEl = document.getElementById('progressDays');
+  if (bar) bar.style.width = pct + '%';
+  if (pctEl) pctEl.textContent = pct + '%';
+  if (daysEl) daysEl.textContent = completedDays.length + ' / 60 دن مکمل';
+}
+
+// ============================================================
+// NEWS SECTION
+// ============================================================
+function renderNews(filter = 'all') {
+  currentNewsFilter = filter;
+  let data = allNewsData.length ? allNewsData : forexNewsData;
+  if (filter !== 'all') {
+    if (filter === 'breaking') data = data.filter(n => n.breaking);
+    else data = data.filter(n => n.category === filter);
+  }
+  const feed = document.getElementById('newsFeed');
+  if (!feed) return;
+  if (data.length === 0) { feed.innerHTML = '<div class="text-slate-400 text-sm text-center py-8">اس category میں کوئی خبر نہیں</div>'; return; }
+  feed.innerHTML = data.map(n => `
+    <div class="card p-4 ${n.breaking ? 'news-item breaking' : 'news-item'}">
+      <div class="flex items-start justify-between mb-2">
+        <div class="flex items-center gap-2">
+          ${n.breaking ? '<span class="text-xs bg-red-900 text-red-400 px-2 py-0.5 rounded-full font-bold">🔴 BREAKING</span>' : ''}
+          <span class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded">${n.category ? n.category.toUpperCase() : 'NEWS'}</span>
+          <span class="text-xs text-slate-500">${n.source || 'Wire'}</span>
+        </div>
+        <span class="text-xs text-slate-500">${n.time || 'Recently'}</span>
+      </div>
+      <h3 class="font-bold text-white text-sm mb-1">${n.title}</h3>
+      <h4 class="font-semibold text-slate-300 text-xs urdu mb-2">${n.titleUrdu || ''}</h4>
+      <p class="text-xs text-slate-400 mb-2">${n.body || ''}</p>
+      ${n.bodyUrdu ? `<p class="text-xs text-slate-500 urdu">${n.bodyUrdu}</p>` : ''}
+      <div class="mt-2 flex gap-2">
+        <span class="text-xs px-2 py-0.5 rounded ${n.impact==='high'?'bg-red-900 text-red-400':n.impact==='medium'?'bg-yellow-900 text-yellow-400':'bg-green-900 text-green-400'}">${n.impact || 'low'} impact</span>
+      </div>
+    </div>`).join('');
+  document.getElementById('lastNewsUpdate').textContent = 'آخری اپڈیٹ: ' + new Date().toLocaleTimeString('ur-PK');
+}
+
+function filterNews(type) {
+  document.querySelectorAll('[id^="news"]').forEach(b => b.classList.remove('active'));
+  document.getElementById('news' + type.charAt(0).toUpperCase() + type.slice(1)) && document.getElementById('news' + type.charAt(0).toUpperCase() + type.slice(1)).classList.add('active');
+  renderNews(type);
+}
+
+function fetchNews() {
+  // Simulate fresh data by rotating
+  const extra = {id:Date.now(),title:"Live Update: Forex Markets React to Economic Data",titleUrdu:"لائیو اپڈیٹ: فاریکس مارکیٹیں اقتصادی ڈیٹا پر ردعمل دے رہی ہیں",body:"Markets update at " + new Date().toLocaleTimeString(),bodyUrdu:"مارکیٹیں " + new Date().toLocaleTimeString('ur-PK') + " پر اپڈیٹ ہوئیں",category:"forex",impact:"medium",time:"Just now",breaking:false,source:"Auto"};
+  allNewsData = [extra, ...forexNewsData];
+  renderNews(currentNewsFilter);
+  updateTicker();
+}
+
+function updateTicker() {
+  const ticker = document.getElementById('tickerText');
+  if (!ticker) return;
+  const items = (allNewsData.length ? allNewsData : forexNewsData).map(n => `🔸 ${n.title} | ${n.titleUrdu || ''}`).join(' | ');
+  ticker.textContent = items;
+}
+
+function startAutoNewsUpdate() {
+  if (autoUpdateInterval) clearInterval(autoUpdateInterval);
+  autoUpdateInterval = setInterval(() => {
+    if (newsAutoUpdate) fetchNews();
+  }, 60000);
+  fetchNews();
+}
+
+function toggleAutoUpdate() {
+  newsAutoUpdate = document.getElementById('autoUpdateToggle').checked;
+  if (newsAutoUpdate) startAutoNewsUpdate();
+  else { clearInterval(autoUpdateInterval); }
+}
+
+// ============================================================
+// IRANIAN CURRENCY SECTION
+// ============================================================
+function renderIrrSection() {
+  // Simulate fluctuating rates
+  let official = 42000 + Math.floor(Math.random() * 1000);
+  let black = 515000 + Math.floor(Math.random() * 10000);
+  const irrOff = document.getElementById('irrOfficial');
+  const irrBlk = document.getElementById('irrBlack');
+  if (irrOff) irrOff.textContent = official.toLocaleString();
+  if (irrBlk) irrBlk.textContent = black.toLocaleString();
+  
+  const rec = document.getElementById('irrRecommendation');
+  if (rec) rec.innerHTML = `
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div class="signal-card neutral-signal p-3">
+        <div class="text-lg font-black text-yellow-400">⚠️ HIGH RISK - DO NOT BUY</div>
+        <div class="text-sm text-slate-300 urdu mt-2">ایرانی ریال خریدنا انتہائی خطرناک ہے۔ پابندیاں، سیاسی عدم استحکام اور کالے بازار کی وجہ سے نقصان کا خطرہ بہت زیادہ ہے۔</div>
+      </div>
+      <div class="card p-3">
+        <div class="text-sm font-bold text-white mb-2">IRR کیوں خطرناک ہے؟</div>
+        <ul class="text-xs text-slate-400 space-y-1 urdu">
+          <li>• امریکی پابندیاں جاری ہیں</li>
+          <li>• سرکاری اور کالے بازار میں 12x فرق</li>
+          <li>• سیاسی عدم استحکام</li>
+          <li>• بین الاقوامی تجارت محدود</li>
+          <li>• کرنسی مسلسل گر رہی ہے</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card p-3 mt-3">
+      <div class="text-sm font-bold text-green-400 mb-2">🔄 IRR/PKR Exchange Rates</div>
+      <div class="grid grid-cols-3 gap-2 text-xs">
+        <div class="text-center"><div class="text-slate-400">1 PKR =</div><div class="text-orange-400 font-bold">${Math.floor(official/278)} IRR</div></div>
+        <div class="text-center"><div class="text-slate-400">100 PKR =</div><div class="text-orange-400 font-bold">${Math.floor(official/278*100).toLocaleString()} IRR</div></div>
+        <div class="text-center"><div class="text-slate-400">1000 PKR =</div><div class="text-orange-400 font-bold">${Math.floor(official/278*1000).toLocaleString()} IRR</div></div>
+      </div>
+    </div>`;
+  
+  const irrFeed = document.getElementById('irrNewsFeed');
+  if (irrFeed) {
+    irrFeed.innerHTML = irrNewsData.map(n => `
+      <div class="news-item p-3 card" style="border-left-color:#cc0000;">
+        <div class="flex justify-between items-center mb-1">
+          <span class="text-xs font-bold text-red-400">${n.impact === 'high' ? '🔴' : '🟡'} ${n.date}</span>
+        </div>
+        <h4 class="text-sm font-bold text-white">${n.title}</h4>
+        <h5 class="text-xs text-slate-400 urdu">${n.titleUrdu}</h5>
+        <p class="text-xs text-slate-500 mt-1 urdu">${n.bodyUrdu}</p>
+      </div>`).join('');
+  }
+}
+
+function refreshIrrNews() {
+  renderIrrSection();
+  const extra = {title:"IRR Update: " + new Date().toLocaleDateString(),titleUrdu:"IRR اپڈیٹ: " + new Date().toLocaleDateString('ur-PK'),body:"Latest IRR data updated",bodyUrdu:"تازہ ترین IRR ڈیٹا اپڈیٹ ہوا",date:"Just now",impact:"medium"};
+  irrNewsData.unshift(extra);
+  if (irrNewsData.length > 10) irrNewsData.pop();
+}
+
+function askIrrAI() {
+  const q = document.getElementById('irrQuestion').value;
+  if (!q.trim()) return;
+  const res = document.getElementById('irrAiResponse');
+  res.classList.remove('hidden');
+  res.innerHTML = '⏳ جواب تیار ہو رہا ہے...';
+  setTimeout(() => {
+    const lq = q.toLowerCase();
+    let ans = '';
+    if (lq.includes('buy') || lq.includes('khreeden') || lq.includes('khareed')) {
+      ans = '⚠️ IRR خریدنا: ابھی انتہائی خطرناک ہے! ایرانی ریال پر امریکی پابندیاں ہیں، سرکاری اور کالے بازار میں 12 گنا فرق ہے۔ کسی بھی قانونی ایکسچینج پر IRR دستیاب نہیں۔ سرمایہ کاری کے لیے IRR استعمال نہ کریں!';
+    } else if (lq.includes('sell') || lq.includes('becho')) {
+      ans = '🔴 IRR بیچنا: اگر آپ کے پاس پہلے سے IRR ہے تو جلد از جلد بیچ دیں کیونکہ قیمت مزید گر سکتی ہے۔';
+    } else if (lq.includes('rate') || lq.includes('price')) {
+      ans = `📊 موجودہ IRR شرح:\n• سرکاری شرح: 42,000 IRR/USD\n• کالا بازار: ~520,000 IRR/USD\n• IRR/PKR: 1 PKR ≈ 150 IRR (تقریباً)`;
+    } else {
+      ans = `🤖 آپ کا سوال: "${q}"\n\nجواب: ایرانی ریال (IRR) دنیا کی سب سے کمزور کرنسیوں میں سے ایک ہے۔ سیاسی پابندیوں اور معاشی مسائل کی وجہ سے IRR میں سرمایہ کاری سے گریز کریں۔ پاکستانی تاجر عام طور پر بارٹر سسٹم سے ایران کے ساتھ تجارت کرتے ہیں۔`;
+    }
+    res.textContent = ans;
+  }, 1000);
+}
+
+function startMicForIrr() {
+  if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) { alert('آپ کا براؤزر مائیک سپورٹ نہیں کرتا'); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const rec = new SR();
+  rec.lang = 'ur-PK';
+  rec.onresult = (e) => { document.getElementById('irrQuestion').value = e.results[0][0].transcript; askIrrAI(); };
+  rec.start();
+}
+
+// ============================================================
+// RESOURCES
+// ============================================================
+function renderResources(lang = 'all') {
+  let data = resourcesData;
+  if (lang !== 'all') data = resourcesData.filter(r => lang === 'pdf' ? r.type === 'pdf' : r.lang === lang);
+  const cont = document.getElementById('resourcesList');
+  if (!cont) return;
+  cont.innerHTML = data.map(r => `
+    <a href="${r.url}" target="_blank" class="card p-4 hover:border-green-500 transition block">
+      <div class="flex items-start gap-3">
+        <div class="text-3xl">${r.icon}</div>
+        <div class="flex-1">
+          <div class="font-bold text-white text-sm">${r.title}</div>
+          <div class="text-xs text-slate-400 mt-1">${r.desc}</div>
+          <div class="text-xs text-slate-500 urdu mt-1">${r.descUrdu}</div>
+          <div class="flex gap-2 mt-2">
+            <span class="text-xs px-2 py-0.5 rounded ${r.lang==='urdu'?'bg-green-900 text-green-400':'bg-blue-900 text-blue-400'}">${r.lang === 'urdu' ? 'اردو' : 'English'}</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400">${r.type}</span>
+          </div>
+        </div>
+        <div class="text-green-400 text-lg">→</div>
+      </div>
+    </a>`).join('');
+}
+
+function setResourceLang(lang) {
+  document.querySelectorAll('#sec-resources .lang-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  renderResources(lang);
+}
+
+// ============================================================
+// TRANSLATOR
+// ============================================================
+const urduTranslations = {
+  "forex": "فاریکس - غیر ملکی زرمبادلہ",
+  "trading": "ٹریڈنگ - خرید و فروخت",
+  "support": "سپورٹ - سہارا",
+  "resistance": "ریزسٹنس - مزاحمت",
+  "bullish": "تیزی - قیمت اوپر جانا",
+  "bearish": "مندی - قیمت نیچے آنا",
+  "order block": "آرڈر بلاک - اداری آرڈر کی جگہ",
+  "liquidity": "لیکویڈیٹی - نقدی کی دستیابی",
+  "smart money": "سمارٹ منی - بڑے اداروں کا سرمایہ",
+  "stop loss": "اسٹاپ لاس - نقصان روکنے کی حد",
+  "take profit": "ٹیک پرافٹ - منافع کا ہدف",
+  "risk management": "رسک مینجمنٹ - خطرے کا انتظام",
+  "price action": "پرائس ایکشن - قیمت کی حرکت",
+  "trend": "ٹرینڈ - رجحان",
+  "candle": "کینڈل - شمع",
+  "breakout": "بریک آؤٹ - سطح توڑنا",
+  "fibonacci": "فبوناچی - خاص ریاضی کی سطحیں",
+  "pivot point": "پیوٹ پوائنٹ - اہم قیمت کا نقطہ",
+  "market": "مارکیٹ - بازار",
+  "currency": "کرنسی - سکہ",
+  "buy": "خریدیں",
+  "sell": "بیچیں",
+  "profit": "منافع",
+  "loss": "نقصان",
+  "broker": "بروکر - مارکیٹ کا درمیانی"
+};
+
+const punjabiTranslations = {
+  "forex": "فاریکس - بدیسی زر دا وٹاندرا",
+  "trading": "ٹریڈنگ - خرید و فروخت",
+  "support": "سپورٹ - ٹیکا",
+  "resistance": "ریزسٹنس - روک",
+  "bullish": "تیزی - قیمت اتے جانا",
+  "bearish": "مندی - قیمت ہیٹاں آنا",
+  "order block": "آرڈر بلاک - وڈے ادارے دی تھاں",
+  "liquidity": "لیکویڈیٹی - نقدی",
+  "buy": "خریدو",
+  "sell": "وچو",
+  "profit": "فائدہ",
+  "loss": "نقصان",
+  "trend": "ٹرینڈ - رجحان",
+  "market": "مارکیٹ - بازار",
+  "stop loss": "اسٹاپ لاس - نقصان روکن دی حد"
+};
+
+const sindhiTranslations = {
+  "forex": "فاریکس - پرڈيسي زر جي ڦير گھير",
+  "trading": "ٽريڊنگ - خريد فروخت",
+  "support": "سپورٽ - سهارو",
+  "resistance": "ريزسٽنس - مزاحمت",
+  "bullish": "تيزي - قيمت مٿي وڃڻ",
+  "bearish": "مندي - قيمت هيٺ اچڻ",
+  "buy": "خريد ڪريو",
+  "sell": "وڪرو ڪريو",
+  "profit": "فائدو",
+  "loss": "نقصان",
+  "market": "مارڪيٽ - بازار",
+  "trend": "ٽرينڊ - رجحان",
+  "stop loss": "اسٽاپ لاس - نقصان جي حد"
+};
+
+function translateText(lang) {
+  const input = document.getElementById('translateInput').value;
+  if (!input.trim()) { alert('کچھ لکھیں پہلے!'); return; }
+  let dict = lang === 'urdu' ? urduTranslations : lang === 'punjabi' ? punjabiTranslations : sindhiTranslations;
+  let labels = {urdu:'Urdu Translation | اردو ترجمہ', punjabi:'Punjabi Translation | پنجابی ترجمہ', sindhi:'Sindhi Translation | سندھی ترجمہ'};
+  let result = input;
+  Object.keys(dict).forEach(k => {
+    const re = new RegExp(k, 'gi');
+    result = result.replace(re, dict[k]);
+  });
+  document.getElementById('translationOutput').innerHTML = `<div class="text-sm leading-7">${result}</div><hr class="my-2 border-slate-700"><div class="text-xs text-slate-500">ترجمہ مکمل۔ ${Object.keys(dict).length} اصطلاحات ترجمہ ہوئیں۔</div>`;
+  document.getElementById('transLangLabel').textContent = labels[lang];
+}
+
+function pasteForexTerm() {
+  const terms = ["Support and Resistance levels are key areas where price reverses. Order Blocks are institutional footprints. Liquidity zones contain stop orders that Smart Money targets. Risk management is crucial - never risk more than 2% per trade. Price action trading uses candlestick patterns and market structure."];
+  document.getElementById('translateInput').value = terms[0];
+}
+
+function copyTranslation() {
+  const text = document.getElementById('translationOutput').innerText;
+  navigator.clipboard.writeText(text).then(() => alert('✅ کاپی ہو گیا!'));
+}
+
+function renderGlossary() {
+  const g = document.getElementById('glossary');
+  if (!g) return;
+  g.innerHTML = Object.entries(glossary).map(([k,v]) => `
+    <div class="p-1 card rounded hover:border-green-500 transition">
+      <div class="text-green-400 font-bold text-xs">${k}</div>
+      <div class="text-slate-400 text-xs urdu">${v}</div>
+    </div>`).join('');
+}
+
+// ============================================================
+// AI CHAT
+// ============================================================
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  addChatMessage('user', msg);
+  input.value = '';
+  setTimeout(() => {
+    const response = getAIResponse(msg);
+    addChatMessage('ai', response);
+  }, 800);
+}
+
+function quickAsk(q) {
+  document.getElementById('chatInput').value = q;
+  sendChat();
+  showSection('aiChat');
+}
+
+function addChatMessage(role, text) {
+  const cont = document.getElementById('chatMessages');
+  if (!cont) return;
+  const div = document.createElement('div');
+  div.className = `flex gap-2 ${role === 'user' ? 'justify-end' : ''}`;
+  div.innerHTML = role === 'ai' 
+    ? `<div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center text-black text-sm flex-shrink-0">AI</div><div class="ai-chat-bubble ai-bubble text-sm urdu">${text}</div>`
+    : `<div class="ai-chat-bubble user-bubble text-sm">${text}</div><div class="w-8 h-8 rounded-full bg-slate-600 flex items-center justify-center text-white text-sm flex-shrink-0">آپ</div>`;
+  cont.appendChild(div);
+  cont.scrollTop = cont.scrollHeight;
+}
+
+function getAIResponse(msg) {
+  const lm = msg.toLowerCase();
+  if (lm.includes('smc') || lm.includes('smart money')) return aiKnowledge.smc;
+  if (lm.includes('order block') || lm.includes('ob')) return aiKnowledge['order block'];
+  if (lm.includes('risk') || lm.includes('management')) return aiKnowledge.risk;
+  if (lm.includes('liquidity') || lm.includes('liquidit')) return aiKnowledge.liquidity;
+  if (lm.includes('eur') || lm.includes('eurusd')) return aiKnowledge.eurusd;
+  if (lm.includes('time') || lm.includes('session') || lm.includes('pakistan')) return aiKnowledge['best time'];
+  if (lm.includes('irr') || lm.includes('iran')) return aiKnowledge.irr;
+  if (lm.includes('buy') || lm.includes('sell')) return '📊 ٹریڈنگ سگنل کے لیے: EUR/USD ابھی 1.0847 پر ہے۔ SMC کے مطابق 1.0820 کا Order Block اہم BUY zone ہے۔ Risk Management ضروری ہے - صرف 1-2% risk لیں!';
+  if (lm.includes('candle') || lm.includes('candlestick')) return '🕯️ Candlestick Patterns: Hammer = Bullish Signal۔ Shooting Star = Bearish Signal۔ Doji = Indecision۔ Engulfing Pattern = Strong Reversal Signal!';
+  if (lm.includes('fib') || lm.includes('fibonacci')) return '🌀 Fibonacci: سب سے اہم level 61.8% (Golden Ratio) ہے۔ یہ strong support/resistance کا کام کرتا ہے۔ 38.2% بھی اہم ہے!';
+  return aiKnowledge.default;
+}
+
+function startVoiceChat() {
+  if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) { alert('Voice not supported'); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const rec = new SR();
+  rec.lang = 'ur-PK';
+  rec.onresult = (e) => { document.getElementById('chatInput').value = e.results[0][0].transcript; sendChat(); };
+  rec.start();
+}
+
+// ============================================================
+// FLOATING MIC - VOICE COMMANDS
+// ============================================================
+function toggleMic() {
+  if (isRecording) { stopMic(); return; }
+  if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+    alert('آپ کا براؤزر voice سپورٹ نہیں کرتا۔ Chrome استعمال کریں۔'); return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SR();
+  recognition.lang = 'ur-PK';
+  recognition.continuous = false;
+  recognition.interimResults = true;
+  recognition.onstart = () => {
+    isRecording = true;
+    document.getElementById('micBtn').classList.add('active');
+    document.getElementById('micStatus').textContent = '🎤 سن رہا ہوں...';
+    document.getElementById('voicePopup').classList.remove('hidden');
+  };
+  recognition.onresult = (e) => {
+    const transcript = Array.from(e.results).map(r => r[0].transcript).join('');
+    document.getElementById('voiceTranscript').textContent = transcript;
+    if (e.results[0].isFinal) processVoiceCommand(transcript);
+  };
+  recognition.onend = () => { stopMic(); };
+  recognition.onerror = () => { stopMic(); };
+  recognition.start();
+}
+
+function stopMic() {
+  isRecording = false;
+  if (recognition) recognition.stop();
+  document.getElementById('micBtn').classList.remove('active');
+  document.getElementById('micStatus').textContent = 'Voice AI';
+  setTimeout(() => document.getElementById('voicePopup').classList.add('hidden'), 2000);
+}
+
+function processVoiceCommand(cmd) {
+  const lc = cmd.toLowerCase();
+  if (lc.includes('day') || lc.includes('دن')) {
+    const num = cmd.match(/\d+/);
+    if (num) { openDayModal(parseInt(num[0])); return; }
+  }
+  if (lc.includes('news') || lc.includes('نیوز') || lc.includes('خبر')) { showSection('news'); return; }
+  if (lc.includes('iran') || lc.includes('irr') || lc.includes('ایران')) { showSection('iranian'); return; }
+  if (lc.includes('tool') || lc.includes('ٹول')) { showSection('toolbox'); return; }
+  if (lc.includes('dashboard') || lc.includes('ڈیش')) { showSection('dashboard'); return; }
+  if (lc.includes('curriculum') || lc.includes('lesson') || lc.includes('سبق')) { showSection('curriculum'); return; }
+  if (lc.includes('translate') || lc.includes('ترجمہ')) { showSection('translator'); return; }
+  if (lc.includes('ai') || lc.includes('chat') || lc.includes('پوچھ')) {
+    showSection('aiChat');
+    document.getElementById('chatInput').value = cmd;
+    sendChat();
+    return;
+  }
+  // Default: ask AI
+  showSection('aiChat');
+  document.getElementById('chatInput').value = cmd;
+  sendChat();
+}
+
+// ============================================================
+// NOTES & PDF
+// ============================================================
+function saveNotes() {
+  const notes = document.getElementById('userNotes').value;
+  localStorage.setItem('notes_' + currentModalDay, notes);
+  alert('✅ نوٹس محفوظ ہو گئے!');
+}
+
+function downloadNotes() {
+  const day = days60[currentModalDay - 1];
+  const notes = document.getElementById('userNotes').value;
+  const content = `Forex Mastery OS - Day ${currentModalDay}\n${day.title}\n${day.urdu}\n\n${notes || 'No notes yet.'}`;
+  const blob = new Blob([content], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `Day${currentModalDay}_Notes.txt`; a.click();
+}
+
+function downloadStudyPDF(day, lang) {
+  const dayData = days60[day-1];
+  const content = lang === 'urdu' 
+    ? `Forex Mastery OS\nدن ${day}: ${dayData.urdu}\n\nیہ دن ${day} کا سٹڈی میٹریل ہے۔\n\nمزید مواد کے لیے ویب سائٹ ملاحظہ کریں۔`
+    : `Forex Mastery OS\nDay ${day}: ${dayData.title}\n\nThis is Day ${day} study material.\n\nFor complete content, use the app.`;
+  const blob = new Blob([content], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `Day${day}_Study_${lang}.txt`; a.click();
+}
+
+// ============================================================
+// PROGRESS CHART
+// ============================================================
+function initProgressChart() {
+  const ctx = document.getElementById('progressChart');
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: Array.from({length:60}, (_,i) => `D${i+1}`),
+      datasets: [{
+        label: 'Completed',
+        data: Array.from({length:60}, (_,i) => completedDays.includes(i+1) ? 1 : 0),
+        backgroundColor: Array.from({length:60}, (_,i) => i < 30 ? 'rgba(0,255,136,0.6)' : 'rgba(0,196,255,0.6)'),
+        borderRadius: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#64748b', font:{size:8} }, grid: { color: '#1a2744' } },
+        y: { ticks: { color: '#64748b' }, grid: { color: '#1a2744' }, max: 1 }
+      }
+    }
+  });
+}
+
+// ============================================================
+// PROFILE
+// ============================================================
+function saveProfile() {
+  const name = document.getElementById('traderName').value;
+  const day = parseInt(document.getElementById('setCurrentDay').value) || 1;
+  if (name) localStorage.setItem('traderName', name);
+  currentDay = Math.min(Math.max(day, 1), 60);
+  localStorage.setItem('currentDay', currentDay);
+  updateProgress();
+  renderDashboard();
+  alert('✅ Profile محفوظ ہو گیا!');
+}
+
+function loadProfile() {
+  const name = localStorage.getItem('traderName');
+  const dayEl = document.getElementById('setCurrentDay');
+  if (dayEl) dayEl.value = currentDay;
+  const nameEl = document.getElementById('traderName');
+  if (name && nameEl) nameEl.value = name;
+}
+
+// ============================================================
+// MOBILE SIDEBAR
+// ============================================================
+document.getElementById('menuToggle').onclick = function() {
+  document.getElementById('mobileSidebar').classList.remove('hidden');
+  document.getElementById('mobileOverlay').classList.remove('hidden');
+};
+
+function closeMobileSidebar() {
+  document.getElementById('mobileSidebar').classList.add('hidden');
+  document.getElementById('mobileOverlay').classList.add('hidden');
+}
+
+// Close modal on outside click
+document.getElementById('dayModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Keyboard shortcut
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+
+// ============================================================
+// AUTO-UPDATE IRR
+// ============================================================
+setInterval(() => {
+  if (currentActiveSection === 'iranian') renderIrrSection();
+}, 30000);
+
+// Auto-refresh quick stats
+setInterval(() => {
+  renderQuickStats();
+  renderSignals();
+}, 15000);
+
+// ============================================================
+// MENTOR BROADCAST STUDIO (WhatsApp/Telegram helper)
+// ============================================================
+function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>"]/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s]));
+}
+
+function isMobileUA() {
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent);
+}
+
+function mentorOpenUrl(url) {
+  // Open WhatsApp/Telegram in new tab using direct link
+  // Create a temporary anchor and click it (bypasses popup blockers)
+  const a = document.createElement('a');
+  a.href = url;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+function mentorWhatsAppBase() {
+  // Desktop should open WhatsApp Web; mobile should open WhatsApp app via api.whatsapp.com.
+  return isMobileUA() ? 'https://api.whatsapp.com/send' : 'https://web.whatsapp.com/send';
+}
+
+function mentorWhatsAppUrl(phoneDigits, text = '') {
+  const base = mentorWhatsAppBase();
+  const t = String(text || '').trim();
+  const qs = `phone=${encodeURIComponent(phoneDigits)}` + (t ? `&text=${encodeURIComponent(t)}` : '');
+  return `${base}?${qs}`;
+}
+
+function openWhatsAppWeb() { mentorOpenUrl('https://web.whatsapp.com/'); }
+function openTelegramWeb() { mentorOpenUrl('https://web.telegram.org/'); }
+
+function mentorUpdateDayTag() {
+  const el = document.getElementById('mentorDayTag');
+  if (el) el.textContent = String(currentDay);
+}
+
+function mentorSaveSelected() {
+  localStorage.setItem('mentorSelectedIds', JSON.stringify(Array.from(mentorSelectedIds)));
+}
+
+function mentorSaveDraft() {
+  const draft = {
+    title: document.getElementById('mentorTitle')?.value ?? '',
+    msg: document.getElementById('mentorMsg')?.value ?? '',
+    link: document.getElementById('mentorLink')?.value ?? '',
+    signature: document.getElementById('mentorSignature')?.value ?? '',
+    includeDay: !!document.getElementById('mentorIncludeDay')?.checked,
+    autoTranslate: !!document.getElementById('mentorAutoTranslate')?.checked,
+    translateMode: document.getElementById('mentorTranslateMode')?.value ?? 'hybrid',
+    speechLang: document.getElementById('mentorSpeechLang')?.value ?? 'ur-PK'
+  };
+  mentorDraft = draft;
+  localStorage.setItem('mentorDraft', JSON.stringify(draft));
+}
+
+function mentorLoadDraft() {
+  const d = mentorDraft || {};
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ''; };
+  setVal('mentorTitle', d.title);
+  setVal('mentorMsg', d.msg);
+  setVal('mentorLink', d.link);
+  setVal('mentorSignature', d.signature);
+  const inc = document.getElementById('mentorIncludeDay'); if (inc && typeof d.includeDay === 'boolean') inc.checked = d.includeDay;
+  const at = document.getElementById('mentorAutoTranslate'); if (at && typeof d.autoTranslate === 'boolean') at.checked = d.autoTranslate;
+  const tm = document.getElementById('mentorTranslateMode'); if (tm && d.translateMode) tm.value = d.translateMode;
+  const sl = document.getElementById('mentorSpeechLang'); if (sl && d.speechLang) sl.value = d.speechLang;
+}
+
+function mentorClearDraft() {
+  localStorage.removeItem('mentorDraft');
+  mentorDraft = {};
+  ['mentorTitle','mentorMsg','mentorLink','mentorSignature'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  const out = document.getElementById('mentorUrduPreview');
+  if (out) out.textContent = 'اردو پریویو یہاں…';
+  const links = document.getElementById('mentorSendLinks');
+  if (links) links.innerHTML = '<div class="text-slate-500 urdu">پہلے Students select کریں پھر “Create Send Links” دبائیں۔</div>';
+}
+
+function mentorNormalizePKPhone(input) {
+  let s = String(input ?? '').trim();
+  if (!s) return '';
+  // remove spaces, dashes, parentheses
+  s = s.replace(/[\s\-()]/g, '');
+  // keep + for now
+  if (s.startsWith('+')) {
+    s = '+' + s.slice(1).replace(/\D/g, '');
+  } else {
+    s = s.replace(/\D/g, '');
+  }
+
+  // Pakistan heuristics
+  if (s.startsWith('0') && s.length >= 11) {
+    // 03xxxxxxxxx -> +92xxxxxxxxxx
+    s = '+92' + s.slice(1);
+  } else if (s.startsWith('92') && !s.startsWith('+92')) {
+    s = '+92' + s.slice(2);
+  } else if (s.length === 10 && !s.startsWith('+')) {
+    // e.g. 3xxxxxxxxx
+    s = '+92' + s;
+  }
+  return s;
+}
+
+function mentorWaDigits(e164) {
+  return String(e164 || '').replace(/\D/g,'');
+}
+
+function mentorAddStudent() {
+  const name = (document.getElementById('mentorStudentName')?.value || '').trim();
+  const phoneRaw = (document.getElementById('mentorStudentPhone')?.value || '').trim();
+  const phone = mentorNormalizePKPhone(phoneRaw);
+  if (!phone) { alert('WhatsApp number درست لکھیں'); return; }
+
+  const id = (crypto?.randomUUID ? crypto.randomUUID() : String(Date.now()) + '_' + Math.random().toString(16).slice(2));
+  mentorStudents.push({ id, name: name || 'Student', phone });
+  localStorage.setItem('mentorStudents', JSON.stringify(mentorStudents));
+
+  if (document.getElementById('mentorStudentName')) document.getElementById('mentorStudentName').value = '';
+  if (document.getElementById('mentorStudentPhone')) document.getElementById('mentorStudentPhone').value = '';
+
+  mentorRenderStudents();
+  mentorPopulateReplyDropdown();
+}
+
+function mentorRemoveStudent(id) {
+  mentorStudents = mentorStudents.filter(s => s.id !== id);
+  mentorSelectedIds.delete(id);
+  localStorage.setItem('mentorStudents', JSON.stringify(mentorStudents));
+  mentorSaveSelected();
+  mentorRenderStudents();
+  mentorPopulateReplyDropdown();
+}
+
+function mentorToggleSelect(id, checked) {
+  if (checked) mentorSelectedIds.add(id);
+  else mentorSelectedIds.delete(id);
+  mentorSaveSelected();
+  mentorUpdateSelectedCount();
+}
+
+function mentorUpdateSelectedCount() {
+  const c = document.getElementById('mentorSelectedCount');
+  if (c) c.textContent = `${mentorSelectedIds.size} selected`;
+}
+
+function mentorOpenChat(id) {
+  const s = mentorStudents.find(x => x.id === id);
+  if (!s) return;
+  const digits = mentorWaDigits(s.phone);
+  // Open chat directly (no popup). On desktop opens WhatsApp Web.
+  mentorOpenUrl(mentorWhatsAppUrl(digits, ''));
+}
+
+function mentorRenderStudents() {
+  const list = document.getElementById('mentorStudentList');
+  if (!list) return;
+
+  if (!mentorStudents.length) {
+    list.innerHTML = '<div class="text-slate-500 urdu text-xs">کوئی اسٹوڈنٹ ابھی add نہیں۔ نیچے add کریں۔</div>';
+    mentorUpdateSelectedCount();
+    return;
+  }
+
+  list.innerHTML = mentorStudents.map(s => {
+    const sel = mentorSelectedIds.has(s.id);
+    return `
+      <div class="flex items-center gap-2 p-2 rounded-lg" style="border:1px solid #1a2744;background:#070b16;">
+        <input type="checkbox" class="w-4 h-4" ${sel ? 'checked' : ''} onchange="mentorToggleSelect('${escapeHtml(s.id)}', this.checked)" />
+        <div class="flex-1 min-w-0">
+          <div class="text-slate-200 font-bold text-xs truncate">${escapeHtml(s.name || 'Student')}</div>
+          <div class="text-slate-500 text-[11px] font-mono truncate">${escapeHtml(s.phone)}</div>
+        </div>
+        <button onclick="mentorOpenChat('${escapeHtml(s.id)}')" class="text-[11px] px-2 py-1 rounded border border-green-700 text-green-400 hover:bg-green-900/20">Chat</button>
+        <button onclick="mentorRemoveStudent('${escapeHtml(s.id)}')" class="text-[11px] px-2 py-1 rounded border border-red-700 text-red-400 hover:bg-red-900/20">✕</button>
+      </div>`;
+  }).join('');
+
+  mentorUpdateSelectedCount();
+}
+
+function mentorPopulateReplyDropdown() {
+  const sel = document.getElementById('mentorReplyStudent');
+  if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = `<option value="">Reply to… (Select Student)</option>` + mentorStudents.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} — ${escapeHtml(s.phone)}</option>`).join('');
+  if (cur) sel.value = cur;
+}
+
+function mentorComposeMessageFromInputs() {
+  const title = (document.getElementById('mentorTitle')?.value || '').trim();
+  const msg = (document.getElementById('mentorMsg')?.value || '').trim();
+  const link = (document.getElementById('mentorLink')?.value || '').trim();
+  const sig = (document.getElementById('mentorSignature')?.value || '').trim();
+  const includeDay = !!document.getElementById('mentorIncludeDay')?.checked;
+
+  const parts = [];
+  if (title) parts.push(`📌 ${title}`);
+  if (includeDay) {
+    const d = days60[currentDay - 1];
+    const tag = d ? `Day ${currentDay} — ${d.title}` : `Day ${currentDay}`;
+    parts.push(tag);
+  }
+  if (msg) parts.push(msg);
+  if (link) parts.push(`🔗 ${link}`);
+  if (sig) parts.push(`— ${sig}`);
+
+  return parts.join('\n\n').trim();
+}
+
+function mentorOfflineUrduTerms(text) {
+  // Applies a forex-term glossary replacement (not a full translator)
+  let result = String(text || '');
+  if (typeof urduTranslations === 'object') {
+    Object.keys(urduTranslations).forEach(k => {
+      const re = new RegExp(k, 'gi');
+      result = result.replace(re, urduTranslations[k]);
+    });
+  }
+  return result;
+}
+
+async function mentorOnlineTranslate(text, target = 'ur') {
+  const endpoints = [
+    'https://libretranslate.de/translate',
+    'https://translate.argosopentech.com/translate',
+    'https://libretranslate.com/translate'
+  ];
+  let lastErr = null;
+  for (const url of endpoints) {
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ q: text, source: 'auto', target, format: 'text' })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const out = data.translatedText || data.translation || '';
+      if (!out) throw new Error('Empty translation');
+      return out;
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr || new Error('Translation failed');
+}
+
+async function mentorTranslateAndPreview() {
+  mentorSaveDraft();
+  const mode = document.getElementById('mentorTranslateMode')?.value || 'hybrid';
+  const auto = !!document.getElementById('mentorAutoTranslate')?.checked;
+  const raw = mentorComposeMessageFromInputs();
+  if (!raw) { alert('Lecture/Message لکھیں یا بولیں'); return; }
+
+  const outEl = document.getElementById('mentorUrduPreview');
+  if (!outEl) return;
+
+  // If user disables auto Urdu, just show raw
+  if (!auto) {
+    outEl.textContent = raw;
+    return;
+  }
+
+  outEl.textContent = 'ترجمہ ہو رہا ہے…';
+
+  try {
+    if (mode === 'offline') {
+      outEl.textContent = mentorOfflineUrduTerms(raw);
+      return;
+    }
+
+    const translated = await mentorOnlineTranslate(raw, 'ur');
+    outEl.textContent = mentorOfflineUrduTerms(translated);
+  } catch (e) {
+    // fallback
+    const fallback = mentorOfflineUrduTerms(raw);
+    outEl.innerHTML = `<div class="urdu">${escapeHtml(fallback)}</div><div class="text-xs text-slate-500 mt-2">(Online translate unavailable — offline terms applied)</div>`;
+  }
+}
+
+function mentorGetPreviewText() {
+  const el = document.getElementById('mentorUrduPreview');
+  return (el?.innerText || '').trim();
+}
+
+function mentorCopyPreview() {
+  const t = mentorGetPreviewText();
+  if (!t) { alert('پہلے Urdu Preview بنائیں'); return; }
+  navigator.clipboard.writeText(t).then(() => alert('✅ Copy ہو گیا')).catch(() => alert('Clipboard permission نہیں ملی')); 
+}
+
+function mentorGenerateSendLinks() {
+  const text = mentorGetPreviewText();
+  if (!text || text === 'اردو پریویو یہاں…') {
+    // build preview automatically
+    mentorTranslateAndPreview().then(() => mentorGenerateSendLinks());
+    return;
+  }
+
+  const selected = mentorStudents.filter(s => mentorSelectedIds.has(s.id));
+  if (!selected.length) { alert('کم از کم 1 student select کریں'); return; }
+
+  const box = document.getElementById('mentorSendLinks');
+  if (!box) return;
+
+  const links = selected.map(s => {
+    const digits = mentorWaDigits(s.phone);
+    const wa = mentorWhatsAppUrl(digits, text);
+    const tg = `https://t.me/share/url?url=&text=${encodeURIComponent(text)}`;
+    return `
+      <div class="flex items-center justify-between gap-2 p-2 rounded-lg" style="border:1px solid #1a2744;">
+        <div class="min-w-0">
+          <div class="text-slate-200 font-bold truncate">${escapeHtml(s.name)}</div>
+          <div class="text-[11px] text-slate-500 font-mono truncate">${escapeHtml(s.phone)}</div>
+        </div>
+        <div class="flex gap-2 flex-shrink-0">
+          <a class="px-2 py-1 rounded border border-green-700 text-green-400 hover:bg-green-900/20" href="${wa}">WhatsApp</a>
+          <a class="px-2 py-1 rounded border border-blue-700 text-blue-400 hover:bg-blue-900/20" href="${tg}">Telegram</a>
+        </div>
+      </div>`;
+  }).join('');
+
+  box.innerHTML = links + `<div class="text-[11px] text-slate-500 mt-2 urdu">اگر WhatsApp نہ کھلے (کسی app/browser restriction کی وجہ سے) تو "Copy" کرکے WhatsApp میں paste کر دیں۔ Pop-up استعمال نہیں ہو رہا۔</div>`;
+}
+
+async function mentorShare() {
+  const text = mentorGetPreviewText();
+  if (!text) { alert('پہلے Urdu Preview بنائیں'); return; }
+  if (navigator.share) {
+    try {
+      await navigator.share({ text, title: 'Forex Mentor Message' });
+    } catch (e) {}
+  } else {
+    mentorCopyPreview();
+  }
+}
+
+function mentorSpeak(text, lang = 'ur-PK') {
+  if (!('speechSynthesis' in window)) { alert('Voice reply supported نہیں'); return; }
+  const t = String(text || '').trim();
+  if (!t) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = lang;
+  u.rate = 0.95;
+  u.pitch = 1.0;
+  window.speechSynthesis.speak(u);
+}
+
+function mentorSpeakPreview() {
+  mentorSpeak(mentorGetPreviewText(), 'ur-PK');
+}
+
+function mentorSpeakAnswer() {
+  const t = (document.getElementById('mentorAnswer')?.innerText || '').trim();
+  mentorSpeak(t, 'ur-PK');
+}
+
+async function mentorPasteFromClipboard() {
+  try {
+    const t = await navigator.clipboard.readText();
+    const q = document.getElementById('mentorQuestion');
+    if (q) q.value = t;
+  } catch (e) {
+    alert('Clipboard access نہیں ملا (HTTPS required).');
+  }
+}
+
+function mentorGenerateAnswer() {
+  const q = (document.getElementById('mentorQuestion')?.value || '').trim();
+  if (!q) { alert('Question paste کریں'); return; }
+  // reuse existing AI response function
+  const ans = getAIResponse(q);
+  const box = document.getElementById('mentorAnswer');
+  if (box) box.textContent = ans;
+}
+
+function mentorSendAnswerToStudent() {
+  const id = document.getElementById('mentorReplyStudent')?.value;
+  if (!id) { alert('Reply student select کریں'); return; }
+  const s = mentorStudents.find(x => x.id === id);
+  if (!s) return;
+  const ans = (document.getElementById('mentorAnswer')?.innerText || '').trim();
+  if (!ans || ans === 'جواب یہاں…') { alert('پہلے جواب generate کریں'); return; }
+  const digits = mentorWaDigits(s.phone);
+  // Direct deep-link navigation (no popup) so it won't be blocked.
+  mentorOpenUrl(mentorWhatsAppUrl(digits, ans));
+}
+
+function mentorToggleDictation() {
+  if (mentorIsRecording) { mentorStopDictation(); return; }
+  if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+    alert('Voice dictation supported نہیں (Chrome بہتر ہے)');
+    return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  mentorRec = new SR();
+  mentorRec.continuous = false;
+  mentorRec.interimResults = true;
+  mentorRec.lang = document.getElementById('mentorSpeechLang')?.value || 'ur-PK';
+
+  const micBtn = document.getElementById('mentorMicBtn');
+  mentorRec.onstart = () => {
+    mentorIsRecording = true;
+    if (micBtn) { micBtn.classList.remove('border-red-500','text-red-400'); micBtn.classList.add('border-green-500','text-green-400'); micBtn.textContent = '🎙️ Listening…'; }
+  };
+  mentorRec.onresult = (e) => {
+    const transcript = Array.from(e.results).map(r => r[0].transcript).join('');
+    const ta = document.getElementById('mentorMsg');
+    if (ta) {
+      // append with spacing
+      const cur = ta.value || '';
+      ta.value = (cur.trim() ? (cur.trim() + ' ') : '') + transcript;
+      mentorSaveDraft();
+    }
+  };
+  mentorRec.onerror = () => mentorStopDictation();
+  mentorRec.onend = () => mentorStopDictation();
+  mentorRec.start();
+}
+
+function mentorStopDictation() {
+  mentorIsRecording = false;
+  try { mentorRec && mentorRec.stop(); } catch(e) {}
+  const micBtn = document.getElementById('mentorMicBtn');
+  if (micBtn) {
+    micBtn.classList.remove('border-green-500','text-green-400');
+    micBtn.classList.add('border-red-500','text-red-400');
+    micBtn.textContent = '🎙️ Mic';
+  }
+
+  // Auto preview if enabled
+  const auto = !!document.getElementById('mentorAutoTranslate')?.checked;
+  if (auto) mentorTranslateAndPreview();
+}
+
+function initMentorPanel() {
+  mentorUpdateDayTag();
+  mentorRenderStudents();
+  mentorPopulateReplyDropdown();
+  mentorLoadDraft();
+  mentorUpdateSelectedCount();
+
+  // If no students exist, provide a starter placeholder to make UI feel alive
+  if (!mentorStudents.length) {
+    // do nothing; user adds
+  }
+
+  // Auto-save draft on input changes
+  ['mentorTitle','mentorMsg','mentorLink','mentorSignature'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      mentorSaveDraft();
+      if (document.getElementById('mentorAutoTranslate')?.checked) {
+        // lightweight: update preview after typing pauses
+        clearTimeout(window.__mentorPreviewTimer);
+        window.__mentorPreviewTimer = setTimeout(() => mentorTranslateAndPreview(), 600);
+      }
+    });
+  });
+  ['mentorIncludeDay','mentorAutoTranslate','mentorTranslateMode','mentorSpeechLang'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('change', () => {
+      mentorSaveDraft();
+      if (document.getElementById('mentorAutoTranslate')?.checked) mentorTranslateAndPreview();
+    });
+  });
+
+  // initial preview if draft exists
+  const hasDraftText = (document.getElementById('mentorMsg')?.value || '').trim();
+  if (hasDraftText && document.getElementById('mentorAutoTranslate')?.checked) mentorTranslateAndPreview();
+}
+
+console.log('🚀 Forex Mastery Intelligence OS Loaded Successfully!');
+console.log('📊 60-Day Program Initialized | خوش آمدید!');
+</script>
+</body>
+</html>
